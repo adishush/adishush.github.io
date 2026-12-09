@@ -335,6 +335,29 @@ const CASES = [
     }}
   },
   {
+    id:"aisystems", title:"Personal AI systems", sub:"Self-hosted agents, AI second brain",
+    steps:[
+      ["Where I worked","My own server and my own knowledge base, built and run on my own time."],
+      ["What was slow","I wanted agents that keep working while I don't, and notes that stay organized without me tidying them."],
+      ["What I built","Hermes and OpenClaw agents in Docker on an Oracle Cloud VPS I set up myself, plus an Obsidian second brain that Claude Code keeps structured."],
+      ["What changed","I run agents end to end myself: hosting, containers, integrations and upkeep, not just prompts."]
+    ],
+    hit:[2],
+    result:{title:"How it fits together", render:el=>{
+      el.innerHTML=`<div class="pipe">
+        <div>Oracle VPS</div><span class="arrow"></span>
+        <div>Docker</div><span class="arrow"></span>
+        <div class="hl">Hermes and OpenClaw</div><span class="arrow"></span>
+        <div>APIs and tasks</div>
+      </div>
+      <div class="pipe" style="margin-top:14px">
+        <div>New notes</div><span class="arrow"></span>
+        <div class="hl">Claude Code</div><span class="arrow"></span>
+        <div>Structured Obsidian vault</div>
+      </div>`;
+    }}
+  },
+  {
     id:"receipts", title:"Receipt parser", sub:"n8n, personal project",
     steps:[
       ["Where I worked","A personal project around a common document-heavy task."],
