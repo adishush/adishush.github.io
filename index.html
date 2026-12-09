@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Adi Shushlev | AI Solutions Engineer</title>
-<meta name="description" content="Adi Shushlev, AI solutions engineer. Drive down the road of my career: Copilot agents, low-code automation and RAG assistants taken from idea to adoption.">
+<meta name="description" content="Adi Shushlev, AI solutions engineer. Drive through my work: Copilot agents, low-code automation and RAG assistants taken from idea to adoption.">
 <meta property="og:title" content="Adi Shushlev | AI Solutions Engineer">
-<meta property="og:description" content="Drive down my career road, from the Navy to the AI I ship today.">
+<meta property="og:description" content="Drive through the AI I've built at Rafael, KLA and in my own projects.">
 <style>
 @font-face{font-family:"Archivo";src:url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--paper:#F2F4F1;--ink:#16262B;--teal:#1F5866;--muted:#556669;--rule:#B9C4C2;--marker:#F2C230;--sheet:#FFFFFF}
@@ -123,7 +123,7 @@ dl.tools dd{margin:2px 0 0}
 <script type="importmap">{"imports":{"three":"./vendor/three.min.js"}}</script>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="3D career road. Use the station buttons at the bottom to visit each stop."></canvas>
+<canvas id="c" tabindex="0" aria-label="3D road through my work. Use the station buttons at the bottom to visit each stop."></canvas>
 <div class="labels" id="labels"></div>
 
 <div class="hud-top">
@@ -153,7 +153,7 @@ dl.tools dd{margin:2px 0 0}
 <div class="intro" id="intro">
   <div class="intro-card">
     <h1>I sit with the people doing the work, find where the hours go, and build the AI that gives them back.</h1>
-    <p>I'm Adi, an <strong>AI solutions engineer</strong> from KLA and Rafael. This road is my career so far, in order. Drive it from the Navy pier to the empty plot at the end, and stop at each station to see what I built and what it changed.</p>
+    <p>I'm Adi, an <strong>AI solutions engineer</strong>. Drive down the road through my work at Rafael, KLA and my own projects, and stop at each station to see what I built and what it changed.</p>
     <div class="controls">
       <span><kbd>W A S D</kbd> or arrows to drive</span>
       <span><kbd>E</kbd> to open a station</span>
@@ -247,25 +247,22 @@ const CONTACT_HTML = `
 <p style="margin:0 0 6px"><a href="https://www.linkedin.com/in/adi-shushlev/">LinkedIn</a></p>
 <p style="margin:0"><a href="classic.html">Read everything on one page</a></p>`;
 
-const NAVY_HTML = `<p style="margin:0 0 14px;font-size:17px">Four years of service in Shayetet 13, the Israeli Navy's special operations unit, from 2016 to 2020.</p>
-<p style="margin:0;color:var(--muted)">It's where this road starts. Keep driving to see what came after.</p>`;
 
 await document.fonts.load('700 64px Archivo').catch(()=>{});
 /* ---------- the road: the career path, in order ---------- */
 const roadZ = x => 6*Math.sin(x/24);
 const roadDZ = x => 0.25*Math.cos(x/24);
 const STATIONS = [
-  {id:'resume',    name:'Resume board',        sub:'Start here',              x:0,   sign:'Resume',     year:'Start'},
-  {id:'navy',      name:'Shayetet 13',         sub:'Israeli Navy, 2016 - 2020', x:26, sign:'Navy pier',  year:'2016'},
-  {id:'rafael',    name:'Rafael',              sub:'Copilot agent',           x:54,  sign:'Rafael',     year:'2021'},
-  {id:'kla',       name:'KLA',                 sub:'83% faster cycle',        x:82,  sign:'KLA fab',    year:'2025'},
-  {id:'gilboa',    name:'Gilboa',              sub:'Nonprofit system',        x:110, sign:'Gilboa',     year:'2026'},
-  {id:'receipts',  name:'Receipt parser',      sub:'n8n pipeline',            x:136, sign:'Receipts',   year:'Home lab'},
-  {id:'aisystems', name:'Personal AI systems', sub:'Agents on my own server', x:158, sign:'AI systems', year:null},
-  {id:'contact',   name:'Your team',           sub:'Contact and CV',          x:184, sign:'Your team',  year:'Next'}
+  {id:'resume',    name:'Resume board',        sub:'Start here',              x:0,   sign:'Resume'},
+  {id:'rafael',    name:'Rafael',              sub:'Copilot agent',           x:28,  sign:'Rafael'},
+  {id:'kla',       name:'KLA',                 sub:'83% faster cycle',        x:56,  sign:'KLA fab'},
+  {id:'gilboa',    name:'Gilboa',              sub:'Nonprofit system',        x:86,  sign:'Gilboa'},
+  {id:'receipts',  name:'Receipt parser',      sub:'n8n pipeline',            x:112, sign:'Receipts'},
+  {id:'aisystems', name:'Personal AI systems', sub:'Agents on my own server', x:134, sign:'AI systems'},
+  {id:'contact',   name:'Your team',           sub:'Contact and CV',          x:160, sign:'Your team'}
 ];
 STATIONS.forEach(s=>{ s.z=roadZ(s.x); });
-const BOUNDS = {minX:-26, maxX:200, minZ:-34, maxZ:30};
+const BOUNDS = {minX:-30, maxX:176, minZ:-34, maxZ:30};
 function raf2(f){requestAnimationFrame(()=>requestAnimationFrame(f));}
 function rng(seed){ return ()=>{ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }; }
 
@@ -319,26 +316,26 @@ const ground = flat(new THREE.PlaneGeometry(1200,700), C.grass, 90, -60, 0);
 const R = rng(7);
 for(let i=0;i<40;i++){ const r=6+R()*14; flat(new THREE.CircleGeometry(r,24), i%2?C.grass2:0xA9CE90, -30+R()*250, -40+R()*80, 0.03); }
 
-/* water and beach at the Navy pier */
-const NAVY = STATIONS[1];
-const WATER = {minX:NAVY.x-17, maxX:NAVY.x+17, minZ:-140, maxZ:NAVY.z-9};
-flat(new THREE.PlaneGeometry(40,6), C.sand, NAVY.x, NAVY.z-7.5, 0.05);
-const water = flat(new THREE.PlaneGeometry(WATER.maxX-WATER.minX, WATER.maxZ-WATER.minZ), C.water, NAVY.x, (WATER.minZ+WATER.maxZ)/2, 0.07);
+/* a lake by the start, for scenery */
+const WATER = {minX:-48, maxX:-13, minZ:-140, maxZ:roadZ(-20)-9};
+const LAKE_X=(WATER.minX+WATER.maxX)/2;
+flat(new THREE.PlaneGeometry(WATER.maxX-WATER.minX+4,6), C.sand, LAKE_X, WATER.maxZ+1.5, 0.05);
+const water = flat(new THREE.PlaneGeometry(WATER.maxX-WATER.minX, WATER.maxZ-WATER.minZ), C.water, LAKE_X, (WATER.minZ+WATER.maxZ)/2, 0.07);
 water.material.roughness=.25; water.material.metalness=.1;
-flat(new THREE.PlaneGeometry(WATER.maxX-WATER.minX-6, 80), C.waterDeep, NAVY.x, WATER.minZ+50, 0.09);
+flat(new THREE.PlaneGeometry(WATER.maxX-WATER.minX-6, 80), C.waterDeep, LAKE_X, WATER.minZ+50, 0.09);
 const waves=[]; for(let i=0;i<14;i++){ const w=flat(new THREE.PlaneGeometry(2.2,0.18), 0xDDEFF4, WATER.minX+3+R()*28, WATER.maxZ-3-R()*30, 0.11); w.userData.p=R()*6; waves.push(w); }
 
 /* road ribbon */
 (function(){
   const pts=[], idx=[], half=3.6;
   let n=0;
-  for(let x=-30;x<=206;x+=1){ const z=roadZ(x), dz=roadDZ(x), l=Math.hypot(1,dz), nx=-dz/l, nz=1/l;
+  for(let x=-50;x<=182;x+=1){ const z=roadZ(x), dz=roadDZ(x), l=Math.hypot(1,dz), nx=-dz/l, nz=1/l;
     pts.push(x+nx*half,0.12,z+nz*half, x-nx*half,0.12,z-nz*half); if(n){ const a=(n-1)*2; idx.push(a,a+1,a+2, a+1,a+3,a+2); } n++; }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3)); g.setIndex(idx); g.computeVertexNormals();
   const road=new THREE.Mesh(g,mat(C.road,{side:THREE.DoubleSide})); road.receiveShadow=true; scene.add(road);
-  for(let x=-28;x<206;x+=4){ const d=flat(new THREE.PlaneGeometry(1.8,0.2),C.marker,x,roadZ(x),0.16); d.rotation.z=-Math.atan(roadDZ(x)); }
+  for(let x=-48;x<182;x+=4){ const d=flat(new THREE.PlaneGeometry(1.8,0.2),C.marker,x,roadZ(x),0.16); d.rotation.z=-Math.atan(roadDZ(x)); }
   // white edge lines
-  [half-0.3,-(half-0.3)].forEach(off=>{ const p=[]; for(let x=-30;x<=206;x+=1){ const dz=roadDZ(x),l=Math.hypot(1,dz); p.push(new THREE.Vector3(x+(-dz/l)*off,0.17,roadZ(x)+(1/l)*off)); }
+  [half-0.3,-(half-0.3)].forEach(off=>{ const p=[]; for(let x=-50;x<=182;x+=1){ const dz=roadDZ(x),l=Math.hypot(1,dz); p.push(new THREE.Vector3(x+(-dz/l)*off,0.17,roadZ(x)+(1/l)*off)); }
     scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p), new THREE.LineBasicMaterial({color:0xEEF2EF}))); });
 })();
 
@@ -364,7 +361,7 @@ function tree(x,z,s=1){ const g=new THREE.Group(); g.position.set(x,0,z); g.scal
   circles.push({x,z,r:1.1*s}); }
 const T=rng(42);
 for(let i=0;i<260 && circles.length<120;i++){
-  const x=-24+T()*222, z=-32+T()*60;
+  const x=-46+T()*226, z=-32+T()*60;
   if(Math.abs(z-roadZ(x))<7) continue;
   if(z>roadZ(x) && z-roadZ(x)<17) continue;
   if(STATIONS.some(s=>Math.abs(x-s.x)<12 && z<s.z && z>s.z-22)) continue;
@@ -396,21 +393,6 @@ const BUILD = {
     cyl(0.08,0.08,7,M.steel,4.5,3.5,-8,g,8); const flag=box(2,1.2,0.05,M.marker,5.5,6.3,-8,g);
     animated.push(t=>{flag.rotation.y=Math.sin(t*2)*0.15;});
     return [-3.5,3.5,-7.2,-1.5];
-  },
-  navy(g){
-    // pier into the water and a patrol boat
-    for(let z=-2.5;z>-20;z-=1.1) box(3.2,0.18,1,M.wood,0,0.55,z,g);
-    for(let z=-4;z>-20;z-=4){ cyl(0.16,0.16,1.6,M.trunk,-1.5,0.2,z,g,8); cyl(0.16,0.16,1.6,M.trunk,1.5,0.2,z,g,8); }
-    const boat=new THREE.Group(); g.add(boat); boat.position.set(4.2,0.2,-15);
-    box(2.4,1.0,7,M.navy,0,0.5,0,boat);
-    const bow=new THREE.Mesh(new THREE.ConeGeometry(1.2,2.4,4),M.navy); bow.rotation.x=-Math.PI/2; bow.rotation.y=Math.PI/4; bow.scale.set(1.4,1,0.6); bow.position.set(0,0.5,-4.6); bow.castShadow=true; boat.add(bow);
-    box(1.6,1.0,2.2,M.white,0,1.5,0.8,boat); box(1.4,0.35,0.05,M.ink,0,1.7,-0.32,boat);
-    cyl(0.06,0.06,2,M.steel,0,2.8,1.2,boat,6); box(0.9,0.5,0.04,M.marker,0.45,3.4,1.2,boat);
-    box(2.42,0.12,7,M.marker,0,0.85,0,boat);
-    animated.push(t=>{ boat.position.y=0.2+Math.sin(t*1.3)*0.12; boat.rotation.z=Math.sin(t*1.1)*0.04; boat.rotation.x=Math.sin(t*0.9)*0.02; });
-    // lifebuoy post
-    cyl(0.1,0.1,1.6,M.steel,-2.6,0.8,-2.2,g,8); const buoy=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.13,8,20),M.marker); buoy.position.set(-2.6,1.4,-2.05); g.add(buoy);
-    return null;
   },
   rafael(g){
     flat(new THREE.CircleGeometry(13,40),C.concrete,0,-9,0.08,g);
@@ -521,16 +503,11 @@ const stationGroups=[];
 STATIONS.forEach(s=>{
   const g=new THREE.Group(); g.position.set(s.x,0,s.z-5.4); scene.add(g);
   const fp=BUILD[s.id](g);
-  if(s.id!=='contact') sign(g, s.sign, s.id==='navy'?3.2:5.4, s.id==='navy'?-2.2:-1.85);
-  if(s.id==='navy'){ box(0.2,3.6,0.2,M.ink,-2.1,1.6,-2.3,g); box(0.2,3.6,0.2,M.ink,2.1,1.6,-2.3,g); }
+  if(s.id!=='contact') sign(g, s.sign);
   if(fp) block(g.position.x+fp[0], g.position.x+fp[1], g.position.z+fp[2], g.position.z+fp[3]);
   g.traverse(o=>{o.userData.station=s.id;});
   // parking pad on the road
   const pad=flat(new THREE.PlaneGeometry(4,5.6),C.marker,s.x,s.z,0.2); pad.material.transparent=true; pad.material.opacity=.35; pad.rotation.z=-Math.atan(roadDZ(s.x)); s.pad=pad;
-  // milestone post on the near side of the road
-  if(s.year){ const px=s.x-10, pz=roadZ(s.x-10)-5.5;
-    box(0.2,2.2,0.2,M.ink,px,1.1,pz); const m=new THREE.Mesh(new THREE.PlaneGeometry(2.6,0.9),new THREE.MeshBasicMaterial({map:textTex(s.year,{w:384,h:132,bg:'#FFFFFF',fg:'#16262B',max:340})}));
-    m.position.set(px,2.5,pz+0.12); scene.add(m); box(2.7,1.0,0.12,M.ink,px,2.5,pz); }
   s.group=g; stationGroups.push(g);
 });
 
@@ -545,7 +522,7 @@ box(1.6,0.1,1.2,M.marker,0,2.1,0.35,body);
 const beacon=cyl(0.14,0.14,0.22,M.screen.clone(),0,2.27,0.35,body,12);
 box(1.2,0.08,0.9,M.steel,0,0.45,-1.55,body);
 const wheels=[]; [[-0.8,0.75],[0.8,0.75],[-0.8,-0.75],[0.8,-0.75]].forEach(([x,z])=>{const w=cyl(0.34,0.34,0.25,M.dark,x,0.34,z,cart,16); w.rotation.z=Math.PI/2; wheels.push(w);});
-cart.position.set(-10,0,roadZ(-10));
+cart.position.set(-8,0,roadZ(-8));
 let yaw=-Math.PI/2;
 
 /* ---------- labels and station bar ---------- */
@@ -590,7 +567,6 @@ function openCard(id){
     cBody.innerHTML=`<ol class="flow">${c.steps.map((st,n)=>`<li class="${n===2?'hit':''}"><div class="step"><b>${n+1}</b>${st[0]}</div><p>${st[1]}</p></li>`).join('')}</ol><div class="result"><h3>${c.result[0]}</h3><div class="viz"></div></div>`;
     c.result[1](cBody.querySelector('.viz'));
   } else if(id==='resume'){ cTitle.textContent='Resume'; cSub.textContent='Experience, education and toolbox'; cBody.innerHTML=RESUME_HTML; }
-  else if(id==='navy'){ cTitle.textContent='Shayetet 13'; cSub.textContent='Israeli Navy, 2016 - 2020'; cBody.innerHTML=NAVY_HTML; }
   else { cTitle.textContent="Your team's workflow goes here"; cSub.textContent='Contact and CV'; cBody.innerHTML=CONTACT_HTML; }
   const i=STATIONS.indexOf(s);
   document.getElementById('prev').style.visibility=i>0?'visible':'hidden';
@@ -673,7 +649,7 @@ function frame(now){
   camera.position.lerp(camPos,Math.min(1,dt*4)); camera.lookAt(camTarget);
   sun.position.set(camTarget.x-18,34,camTarget.z+22); sun.target.position.copy(camTarget);
 
-  STATIONS.forEach(s=>{ tmp.set(s.x, s.id==='contact'?11.2:(s.id==='navy'?5.2:7.2), s.z-7.2); tmp.project(camera);
+  STATIONS.forEach(s=>{ tmp.set(s.x, s.id==='contact'?11.2:7.2, s.z-7.2); tmp.project(camera);
     const vis=tmp.z<1&&tmp.x>-1.15&&tmp.x<1.15&&tmp.y<1.1; s.tag.style.display=vis?'block':'none';
     if(vis) s.tag.style.transform=`translate(${(tmp.x*.5+.5)*innerWidth}px,${(-tmp.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`; });
 
