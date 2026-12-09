@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adi Shushlev | AI Solutions Engineer</title>
+<meta name="description" content="Adi Shushlev, AI solutions engineer. I work inside professional teams, find where the hours go, and build AI agents and automations they use every day.">
+<meta property="og:title" content="Adi Shushlev | AI Solutions Engineer">
+<meta property="og:description" content="Copilot agents, low-code automation and RAG assistants, taken from idea to adoption.">
+<style>
+@font-face{
+  font-family:"Archivo";
+  src:url("fonts/archivo.woff2") format("woff2");
+  font-weight:100 900;font-stretch:62% 125%;font-display:swap;
+}
+:root{
+  --paper:#F2F4F1;
+  --ink:#16262B;
+  --teal:#1F5866;
+  --muted:#556669;
+  --rule:#B9C4C2;
+  --marker:#F2C230;
+  --sheet:#FFFFFF;
+  --measure:68ch;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;
+  font-size:17px;line-height:1.55;font-stretch:100%;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--sheet);padding:8px 12px;z-index:9}
+
+/* header */
+header.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.name{font-weight:700;font-stretch:112%;font-size:18px;letter-spacing:.2px;color:var(--ink);text-decoration:none}
+nav.links{display:flex;gap:22px;flex-wrap:wrap;align-items:center;font-size:15px}
+nav.links a{color:var(--ink);text-decoration:none}
+nav.links a:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--ink);color:var(--paper)!important;padding:9px 16px;border-radius:3px;font-weight:600;text-decoration:none!important}
+.btn:hover{background:var(--teal)}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.hero h1{font-stretch:118%;font-weight:750;font-size:clamp(34px,5.4vw,64px);line-height:1.04;letter-spacing:-.6px;margin:0;max-width:17ch}
+.hero p.lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:56ch;margin:26px 0 0}
+.hero p.lede strong{color:var(--ink);font-weight:600}
+
+/* method board */
+.board{margin:44px 0 24px;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;display:grid;grid-template-columns:250px 1fr}
+.cases{border-right:1px solid var(--rule);padding:14px 0;display:flex;flex-direction:column}
+.board-title{font-size:14px;color:var(--muted);padding:8px 22px 12px;margin:0;font-weight:500}
+.case{all:unset;cursor:pointer;display:block;padding:14px 22px;border-left:4px solid transparent;line-height:1.3}
+.case span{display:block;font-weight:650;font-size:16px}
+.case small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+.case:hover{background:#F6F8F6}
+.case[aria-selected="true"]{border-left-color:var(--teal);background:#EDF2F1}
+.case:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.panel{padding:30px 34px 34px;min-width:0}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.flow li{position:relative;padding:0 18px 0 0}
+.flow li+li{padding-left:18px;border-left:1px dashed var(--rule)}
+.flow .step{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.flow .step b{display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--ink);border-radius:50%;font-size:12px;color:var(--ink);font-weight:700}
+.flow li.hit .step b{background:var(--marker);border-color:var(--ink)}
+.flow p{margin:0;font-size:15px;line-height:1.45}
+.result{margin-top:30px;padding-top:24px;border-top:1px solid var(--rule)}
+.result h3{margin:0 0 14px;font-size:15px;font-weight:600}
+.panel.swap .flow,.panel.swap .result{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* result visuals */
+.bars{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;align-items:center;font-size:14px}
+.bar{height:26px;background:#DCE3E1;border-radius:2px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.bar.after i{background:var(--marker)}
+.bar em{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:650;font-size:13.5px;color:#fff;mix-blend-mode:normal}
+.bar.after em{color:var(--ink)}
+.big{font-stretch:118%;font-weight:750;font-size:44px;line-height:1;margin:18px 0 0}
+.big small{font-size:16px;font-weight:500;font-stretch:100%;color:var(--muted);margin-left:8px}
+.dots{display:flex;flex-wrap:wrap;gap:8px;max-width:420px}
+.dots i{width:22px;height:22px;border-radius:50%;background:var(--marker);border:1.5px solid var(--ink);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.dots.on i{transform:scale(1)}
+.funnel{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.funnel div{padding:12px 18px;border:1.5px solid var(--ink);margin-right:-1.5px;min-width:150px}
+.funnel div:last-child{background:var(--marker)}
+.funnel b{display:block;font-stretch:118%;font-size:30px;line-height:1.1}
+.funnel span{font-size:13.5px;color:var(--muted)}
+.funnel div:last-child span{color:var(--ink)}
+.pipe{display:flex;align-items:center;flex-wrap:wrap;gap:0;font-size:14px}
+.pipe div{border:1.5px solid var(--ink);padding:10px 14px;border-radius:3px;background:var(--sheet)}
+.pipe div.hl{background:var(--marker)}
+.pipe .arrow{width:34px;height:1.5px;background:var(--ink);position:relative;margin:0 2px}
+.pipe .arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.note{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:14px 0 0}
+.legend i{width:14px;height:14px;background:var(--marker);border:1.5px solid var(--ink);border-radius:50%}
+
+/* sections */
+section.block{padding:64px 0;border-top:1px solid var(--rule)}
+section.block>h2{font-stretch:118%;font-weight:750;font-size:30px;letter-spacing:-.3px;margin:0 0 30px}
+.rows{display:grid;grid-template-columns:200px 1fr;gap:0}
+.rows>div{padding:22px 0;border-top:1px solid var(--rule)}
+.rows>div:nth-child(-n+2){border-top:none;padding-top:0}
+.rows .when{color:var(--muted);font-size:15px;padding-right:20px}
+.rows h3{margin:0;font-size:19px;font-weight:650}
+.rows h3 span{font-weight:400;color:var(--muted)}
+.rows ul{margin:10px 0 0;padding-left:18px;max-width:var(--measure)}
+.rows li{margin:5px 0}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.proj{padding:22px 0;border-top:1px solid var(--rule)}
+.proj h3{margin:0 0 6px;font-size:19px;font-weight:650}
+.proj p{margin:0;max-width:var(--measure)}
+.proj .stack{font-size:14.5px;color:var(--muted);margin-top:8px}
+dl.tools{display:grid;grid-template-columns:200px 1fr;margin:0}
+dl.tools dt,dl.tools dd{padding:14px 0;border-top:1px solid var(--rule);margin:0}
+dl.tools dt{font-weight:650;padding-right:20px}
+dl.tools dt:first-of-type,dl.tools dd:first-of-type{border-top:none;padding-top:0}
+footer{border-top:1px solid var(--rule);padding:56px 0 70px}
+footer h2{font-stretch:118%;font-weight:750;font-size:clamp(26px,3.4vw,38px);margin:0 0 14px;max-width:22ch;line-height:1.1}
+footer p{color:var(--muted);margin:0 0 24px;max-width:56ch}
+footer .actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .board{grid-template-columns:1fr}
+  .cases{border-right:none;border-bottom:1px solid var(--rule);flex-direction:row;overflow-x:auto;padding:0}
+  .board-title{display:none}
+  .case{border-left:none;border-bottom:4px solid transparent;padding:14px 18px;flex:none}
+  .case[aria-selected="true"]{border-bottom-color:var(--teal)}
+  .flow{grid-template-columns:1fr 1fr;gap:22px 0}
+  .flow li:nth-child(3){padding-left:0;border-left:none}
+  .rows,dl.tools{grid-template-columns:1fr}
+  .rows .when{padding:22px 0 0;border-top:1px solid var(--rule)}
+  .rows>div:nth-child(2n){border-top:none;padding-top:6px}
+  .rows>div:first-child{padding-top:0;border-top:none}
+  dl.tools dd{border-top:none;padding-top:2px}
+  .projects{grid-template-columns:1fr}
+  .panel{padding:24px 20px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .flow{grid-template-columns:1fr}
+  .flow li,.flow li+li{padding:0;border-left:none}
+  nav.links a:not(.btn){display:none}
+  .name{font-size:17px}
+  .hero{padding-top:44px}
+  .bars{grid-template-columns:84px 1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#">Adi Shushlev</a>
+    <nav class="links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#toolbox">Toolbox</a>
+      <a href="index.html">3D tour</a>
+      <a class="btn" href="Adi_Shushlev_CV.pdf" download>Download CV</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>I sit with the people doing the work, find where the hours go, and build the AI that gives them back.</h1>
+      <p class="lede">I'm Adi, an <strong>AI solutions engineer</strong> with five years inside semiconductor and defense operations at KLA and Rafael. I build Microsoft Copilot agents, low-code automations and RAG assistants, and I stay with them until the team actually uses them.</p>
+
+      <div class="board" id="work">
+        <div class="cases" role="tablist" aria-label="Case studies" aria-orientation="vertical">
+          <p class="board-title">Pick a case to see how it went</p>
+        </div>
+        <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+      </div>
+    </section>
+
+    <section class="block" id="experience">
+      <h2>Experience</h2>
+      <div class="rows">
+        <div class="when">2025 - present</div>
+        <div>
+          <h3>Customer Acceptance Engineer <span>at KLA</span></h3>
+          <ul>
+            <li>Mapped the tool acceptance workflow first-hand, then built AI automations (Power Automate, n8n) and custom Microsoft Copilot agents now in daily use, cutting operational cycle time by 83%.</li>
+            <li>Analyze large machine and log datasets (JMP, Excel) for root causes, providing the analysis behind go/no-go qualification decisions on KLA inspection tools.</li>
+            <li>Turn unstructured machine output into feedback that shapes R&amp;D priorities and next-generation inspection algorithms.</li>
+          </ul>
+        </div>
+
+        <div class="when">2023 - 2025</div>
+        <div>
+          <h3>System Integration Engineer <span>at Puzzle Projects, on-site at Rafael</span></h3>
+          <ul>
+            <li>Spotted an unmet need among R&amp;D engineers and shipped a Microsoft Copilot agent, built on internal knowledge I curated, used by 12 engineers.</li>
+            <li>Translated stakeholder needs into system requirements and functional architecture, and integrated vendor deliverables into internal systems.</li>
+            <li>Led integration teams and vendor partnerships, reducing project costs by 5%.</li>
+          </ul>
+        </div>
+
+        <div class="when">2021 - 2024</div>
+        <div>
+          <h3>Operational Engineer <span>at Puzzle Projects, on-site at Rafael</span></h3>
+          <ul>
+            <li>Directed international onboarding, training and deployment programs for Rafael's defense customers.</li>
+            <li>Diagnosed system-level issues with users in the field and turned their findings into engineering feedback.</li>
+          </ul>
+        </div>
+
+        <div class="when">2016 - 2020</div>
+        <div><h3>Shayetet 13 <span>Israeli Navy</span></h3></div>
+
+        <div class="when">2023 - 2027</div>
+        <div>
+          <h3>B.Sc. Industrial Engineering &amp; Management <span>Information Systems track, The Open University</span></h3>
+          <ul>
+            <li>Also: System Integration Engineer Certification, Rafael (2023); Practical Engineer in Electronics &amp; Computers, ORT Acco College (2014 - 2016).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="proj">
+          <h3>Gilboa Ohevet Chayot management system</h3>
+          <p>B.Sc. capstone for a real client: a dog rescue nonprofit with about 45 volunteers. Mapped their operations with the CEO, scoped five core processes, and built a web app with role-based access, WhatsApp alerts and a RAG assistant that answers adopters' questions from the organization's own documents.</p>
+          <p class="stack">Next.js, React, Supabase (PostgreSQL, pgvector), Make, OpenAI, Claude Code</p>
+        </article>
+        <article class="proj">
+          <h3>Agentic receipt parser</h3>
+          <p>An n8n pipeline that reads emailed receipts (image or PDF), extracts the fields with AI and outputs structured JSON for an ERP. A person reviews each result before anything is committed.</p>
+          <p class="stack">n8n, LLM extraction, human-in-the-loop review</p>
+        </article>
+        <article class="proj">
+          <h3>Multi-agent system on my own server</h3>
+          <p>Two agents, Hermes and OpenClaw, running in Docker on an Oracle Cloud VPS that I set up and maintain. They handle task orchestration, API integrations and financial data analysis.</p>
+          <p class="stack">Docker, Docker Compose, Oracle Cloud, LLM agents</p>
+        </article>
+        <article class="proj">
+          <h3>AI second brain</h3>
+          <p>A local knowledge base in Obsidian that Claude Code keeps organized: it ingests new material, enforces a consistent structure and links related notes.</p>
+          <p class="stack">Claude Code, Obsidian</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="toolbox">
+      <h2>Toolbox</h2>
+      <dl class="tools">
+        <dt>AI agents and GenAI</dt>
+        <dd>Microsoft Copilot agents, LLMs (OpenAI, Gemini, Claude), agentic workflows, conversational AI, RAG with pgvector, prompt engineering, human-in-the-loop design</dd>
+        <dt>Low-code and automation</dt>
+        <dd>Microsoft Power Automate, n8n, Make, Zapier</dd>
+        <dt>Integration and development</dt>
+        <dd>APIs, webhooks, data flows, SQL, Supabase and PostgreSQL, Next.js and React, C#, Python scripting, Docker</dd>
+        <dt>AI development tools</dt>
+        <dd>Claude Code, Cursor, GitHub Copilot</dd>
+        <dt>Process and discovery</dt>
+        <dd>Process mapping, requirements engineering, stakeholder interviews, KPI baselining, user training and adoption, Excel, JMP</dd>
+        <dt>Languages</dt>
+        <dd>Hebrew (native), English (fluent)</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <h2>Have a workflow that eats your team's week?</h2>
+    <p>I'm looking for forward deployed and AI solutions roles where I can work inside the team and ship what they need.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:adishushlev@gmail.com">Email me</a>
+      <a href="https://www.linkedin.com/in/adi-shushlev/">LinkedIn</a>
+      <a href="Adi_Shushlev_CV.pdf" download>Download CV (PDF)</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const CASES = [
+  {
+    id:"kla", title:"KLA acceptance workflow", sub:"Power Automate, n8n, Copilot",
+    steps:[
+      ["Where I worked","Ran the tool acceptance process myself as a Customer Acceptance Engineer, so I saw every manual step first-hand."],
+      ["What was slow","Manual steps that repeated every cycle and took hours of engineers' time."],
+      ["What I built","Power Automate and n8n workflows plus custom Microsoft Copilot agents for the repetitive parts."],
+      ["What changed","The automations are now part of the team's daily work, and each cycle takes a fraction of the time."]
+    ],
+    hit:[2],
+    result:{title:"Operational cycle time", render:el=>{
+      el.innerHTML=`<div class="bars">
+        <span>Before</span><div class="bar"><i data-w="100"></i><em>3 hours</em></div>
+        <span>After</span><div class="bar after"><i data-w="16.7"></i><em>30 min</em></div>
+      </div>
+      <p class="big">83%<small>less time per cycle</small></p>`;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%')));
+    }}
+  },
+  {
+    id:"rafael", title:"Rafael R&D guidance agent", sub:"Microsoft Copilot agent",
+    steps:[
+      ["Where I worked","On-site at Rafael alongside R&D engineers, as a System Integration Engineer."],
+      ["What was slow","Engineers needed technical guidance faster than the internal documentation could give it. Nobody had asked for a tool."],
+      ["What I built","Curated and structured the internal knowledge, then built a Microsoft Copilot agent on top of it."],
+      ["What changed","Engineers got on-demand coaching and documentation answers instead of searching or waiting."]
+    ],
+    hit:[2],
+    result:{title:"Engineers using the agent", render:el=>{
+      el.innerHTML=`<div class="dots">${'<i></i>'.repeat(12)}</div><p class="big">12<small>R&amp;D engineers</small></p>`;
+      const d=el.querySelector('.dots');
+      d.querySelectorAll('i').forEach((i,n)=>i.style.transitionDelay=(n*45)+'ms');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));
+    }}
+  },
+  {
+    id:"gilboa", title:"Dog rescue nonprofit", sub:"Capstone, real client",
+    steps:[
+      ["Where I worked","Gilboa Ohevet Chayot, a dog rescue nonprofit. Ran discovery with the CEO and staff."],
+      ["What was slow","Intake, adoptions, inventory and alerts were coordinated across staff and about 45 volunteers aged 16 to 90."],
+      ["What I built","A web app with role-based access, WhatsApp alerts through Make, and a RAG assistant that answers adopters' questions from the organization's own documents."],
+      ["What changed","Scoped to the five processes that matter most, now rolling out to 15 volunteers."]
+    ],
+    hit:[2],
+    result:{title:"From discovery to rollout", render:el=>{
+      el.innerHTML=`<div class="funnel">
+        <div><b>~45</b><span>volunteers' work mapped</span></div>
+        <div><b>5</b><span>core processes scoped</span></div>
+        <div><b>15</b><span>volunteers in the rollout</span></div>
+      </div>
+      <p class="note">Next.js, React, Supabase (PostgreSQL, pgvector), Make, OpenAI. Built AI-assisted with Claude Code.</p>`;
+    }}
+  },
+  {
+    id:"receipts", title:"Receipt parser", sub:"n8n, personal project",
+    steps:[
+      ["Where I worked","A personal project around a common document-heavy task."],
+      ["What was slow","Copying receipt details into a finance system by hand, one document at a time."],
+      ["What I built","An n8n pipeline that reads emailed receipts (image or PDF), extracts the fields with AI and outputs structured JSON for an ERP."],
+      ["What changed","A person only reviews and approves. Nothing is committed without that check."]
+    ],
+    hit:[2],
+    result:{title:"How a receipt moves through it", render:el=>{
+      el.innerHTML=`<div class="pipe">
+        <div>Email arrives</div><span class="arrow"></span>
+        <div class="hl">AI extracts fields</div><span class="arrow"></span>
+        <div>Person reviews</div><span class="arrow"></span>
+        <div>JSON to ERP</div>
+      </div>
+      <p class="note">The same pattern fits any workflow built on documents: invoices, statements, forms.</p>`;
+    }}
+  }
+];
+
+const list=document.querySelector('.cases'), panel=document.getElementById('panel');
+const tabs=CASES.map((c,i)=>{
+  const b=document.createElement('button');
+  b.className='case';b.role='tab';b.id='tab-'+c.id;
+  b.setAttribute('aria-controls','panel');
+  b.innerHTML=`<span>${c.title}</span><small>${c.sub}</small>`;
+  b.addEventListener('click',()=>show(i,true));
+  b.addEventListener('keydown',e=>{
+    const k=e.key, n=CASES.length;
+    let j=null;
+    if(k==='ArrowDown'||k==='ArrowRight') j=(i+1)%n;
+    if(k==='ArrowUp'||k==='ArrowLeft') j=(i-1+n)%n;
+    if(k==='Home') j=0; if(k==='End') j=n-1;
+    if(j!==null){e.preventDefault();show(j,true);tabs[j].focus();}
+  });
+  list.appendChild(b);return b;
+});
+
+function show(i,animate){
+  const c=CASES[i];
+  tabs.forEach((t,n)=>{t.setAttribute('aria-selected',n===i);t.tabIndex=n===i?0:-1;});
+  panel.setAttribute('aria-labelledby','tab-'+c.id);
+  panel.innerHTML=`<ol class="flow">${c.steps.map((s,n)=>`<li class="${c.hit.includes(n)?'hit':''}"><div class="step"><b>${n+1}</b>${s[0]}</div><p>${s[1]}</p></li>`).join('')}</ol>
+    <div class="result"><h3>${c.result.title}</h3><div class="viz"></div>
+    <p class="legend"><i></i>Yellow marks the AI I built and what it delivered</p></div>`;
+  if(animate){panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap');}
+  c.result.render(panel.querySelector('.viz'));
+}
+show(0,false);
+</script>
+</body>
+</html>
