@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Adi Shushlev | AI Solutions Engineer</title>
-<meta name="description" content="Adi Shushlev, AI solutions engineer. Drive through a factory floor of AI projects: Copilot agents, low-code automation and RAG assistants taken from idea to adoption.">
+<meta name="description" content="Adi Shushlev, AI solutions engineer. Drive down the road of my career: Copilot agents, low-code automation and RAG assistants taken from idea to adoption.">
 <meta property="og:title" content="Adi Shushlev | AI Solutions Engineer">
-<meta property="og:description" content="A drivable factory floor of AI projects, from idea to adoption.">
+<meta property="og:description" content="Drive down my career road, from the Navy to the AI I ship today.">
 <style>
 @font-face{font-family:"Archivo";src:url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--paper:#F2F4F1;--ink:#16262B;--teal:#1F5866;--muted:#556669;--rule:#B9C4C2;--marker:#F2C230;--sheet:#FFFFFF}
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 .tag small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 .tag::after{content:"";position:absolute;left:50%;bottom:-8px;width:1.5px;height:7px;background:var(--ink)}
 .tag.near{background:var(--marker)}
-.hint{position:fixed;left:22px;bottom:84px;font-size:13px;color:var(--muted);z-index:4;max-width:260px;line-height:1.4}
+.hint{position:fixed;left:18px;bottom:84px;font-size:13px;color:var(--ink);z-index:4;max-width:270px;line-height:1.4;background:rgba(255,255,255,.88);border-radius:4px;padding:8px 11px;margin:0}
 
 /* intro */
 .intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(242,244,241,.86);backdrop-filter:blur(3px);padding:24px}
@@ -60,7 +60,7 @@ button{font:inherit;color:inherit}
 .card h2{margin:0;font-stretch:112%;font-weight:750;font-size:23px;line-height:1.15}
 .card header p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .x{border:0;background:none;cursor:pointer;font-size:15px;font-weight:600;padding:6px 8px;border-radius:3px;text-decoration:underline;text-underline-offset:3px}
-.card .body{overflow-y:auto;padding:18px 22px 24px;font-size:15.5px;line-height:1.5}
+.card .body{flex:1;overflow-y:auto;padding:18px 22px 24px;font-size:15.5px;line-height:1.5}
 .card footer{display:flex;justify-content:space-between;gap:10px;padding:14px 22px;border-top:1px solid var(--rule)}
 .card footer .btn{font-size:14px;padding:9px 14px}
 .flow{list-style:none;margin:0;padding:0}
@@ -123,7 +123,7 @@ dl.tools dd{margin:2px 0 0}
 <script type="importmap">{"imports":{"three":"./vendor/three.min.js"}}</script>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="3D factory floor. Use the station buttons at the bottom to visit each project."></canvas>
+<canvas id="c" tabindex="0" aria-label="3D career road. Use the station buttons at the bottom to visit each stop."></canvas>
 <div class="labels" id="labels"></div>
 
 <div class="hud-top">
@@ -134,7 +134,7 @@ dl.tools dd{margin:2px 0 0}
   </div>
 </div>
 
-<p class="hint" id="hint">Drive with WASD or the arrow keys, or click the floor. Stop at a yellow station to open it.</p>
+<p class="hint" id="hint">Drive with WASD or the arrow keys, or click the ground. Park on a yellow pad to open a stop.</p>
 <button class="prompt" id="prompt"></button>
 <nav class="stations" id="stations" aria-label="Stations"></nav>
 
@@ -153,7 +153,7 @@ dl.tools dd{margin:2px 0 0}
 <div class="intro" id="intro">
   <div class="intro-card">
     <h1>I sit with the people doing the work, find where the hours go, and build the AI that gives them back.</h1>
-    <p>I'm Adi, an <strong>AI solutions engineer</strong> from KLA and Rafael. This is a factory floor of the work I've shipped. Drive the cart down the line and stop at each station to see what I built and what it changed.</p>
+    <p>I'm Adi, an <strong>AI solutions engineer</strong> from KLA and Rafael. This road is my career so far, in order. Drive it from the Navy pier to the empty plot at the end, and stop at each station to see what I built and what it changed.</p>
     <div class="controls">
       <span><kbd>W A S D</kbd> or arrows to drive</span>
       <span><kbd>E</kbd> to open a station</span>
@@ -238,7 +238,7 @@ const RESUME_HTML = `
 </dl>
 `;
 const CONTACT_HTML = `
-<p style="margin:0 0 14px;font-size:17px">That's the end of the line. If you have a workflow that eats your team's week, I'd like to hear about it.</p>
+<p style="margin:0 0 14px;font-size:17px">This plot is still empty. If your team has a workflow that eats its week, this is where I'd build the next stop.</p>
 <p style="margin:0 0 20px;color:var(--muted)">I'm looking for forward deployed and AI solutions roles where I can work inside the team and ship what they need.</p>
 <p style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px">
   <a class="btn" href="mailto:adishushlev@gmail.com">Email me</a>
@@ -247,20 +247,28 @@ const CONTACT_HTML = `
 <p style="margin:0 0 6px"><a href="https://www.linkedin.com/in/adi-shushlev/">LinkedIn</a></p>
 <p style="margin:0"><a href="classic.html">Read everything on one page</a></p>`;
 
-const STATIONS = [
-  {id:'resume',   name:'Resume board', sub:'Experience and toolbox', x:-24},
-  {id:'kla',      name:'KLA',          sub:'83% faster cycle',       x:-12},
-  {id:'rafael',   name:'Rafael',       sub:'Copilot agent',          x:-1},
-  {id:'gilboa',   name:'Gilboa',       sub:'Nonprofit system',       x:10},
-  {id:'receipts', name:'Receipt parser', sub:'n8n pipeline',         x:21},
-  {id:'aisystems',name:'Personal AI systems', sub:'Agents on my own server', x:32},
-  {id:'contact',  name:'Loading dock', sub:'Contact and CV',         x:43}
-];
-const STOP_Z = 3.2;           // where the cart parks in front of a station
-const BOUNDS = {minX:-32, maxX:51, minZ:1.2, maxZ:12};
-function raf2(f){requestAnimationFrame(()=>requestAnimationFrame(f));}
+const NAVY_HTML = `<p style="margin:0 0 14px;font-size:17px">Four years of service in Shayetet 13, the Israeli Navy's special operations unit, from 2016 to 2020.</p>
+<p style="margin:0;color:var(--muted)">It's where this road starts. Keep driving to see what came after.</p>`;
 
 await document.fonts.load('700 64px Archivo').catch(()=>{});
+/* ---------- the road: the career path, in order ---------- */
+const roadZ = x => 6*Math.sin(x/24);
+const roadDZ = x => 0.25*Math.cos(x/24);
+const STATIONS = [
+  {id:'resume',    name:'Resume board',        sub:'Start here',              x:0,   sign:'Resume',     year:'Start'},
+  {id:'navy',      name:'Shayetet 13',         sub:'Israeli Navy, 2016 - 2020', x:26, sign:'Navy pier',  year:'2016'},
+  {id:'rafael',    name:'Rafael',              sub:'Copilot agent',           x:54,  sign:'Rafael',     year:'2021'},
+  {id:'kla',       name:'KLA',                 sub:'83% faster cycle',        x:82,  sign:'KLA fab',    year:'2025'},
+  {id:'gilboa',    name:'Gilboa',              sub:'Nonprofit system',        x:110, sign:'Gilboa',     year:'2026'},
+  {id:'receipts',  name:'Receipt parser',      sub:'n8n pipeline',            x:136, sign:'Receipts',   year:'Home lab'},
+  {id:'aisystems', name:'Personal AI systems', sub:'Agents on my own server', x:158, sign:'AI systems', year:null},
+  {id:'contact',   name:'Your team',           sub:'Contact and CV',          x:184, sign:'Your team',  year:'Next'}
+];
+STATIONS.forEach(s=>{ s.z=roadZ(s.x); });
+const BOUNDS = {minX:-26, maxX:200, minZ:-34, maxZ:30};
+function raf2(f){requestAnimationFrame(()=>requestAnimationFrame(f));}
+function rng(seed){ return ()=>{ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }; }
+
 /* ---------- renderer & scene ---------- */
 const canvas = document.getElementById('c');
 let renderer;
@@ -271,103 +279,198 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-const C = {paper:0xF2F4F1, floor:0xE6EAE6, ink:0x16262B, teal:0x1F5866, tealLight:0x2E7686, marker:0xF2C230, rule:0xB9C4C2, white:0xFFFFFF, steel:0x9AA8A6, dark:0x2B3D42};
+const C = {
+  ink:0x16262B, teal:0x1F5866, tealLight:0x2E7686, marker:0xF2C230, white:0xFFFFFF, steel:0x9AA8A6, dark:0x2B3D42, rule:0xB9C4C2,
+  skyTop:0x6FB3CC, horizon:0xF1EBDA, grass:0x9DC584, grass2:0x86B86E, road:0x3A484D, sand:0xE9D8A6, water:0x3E93AE, waterDeep:0x2E7A94,
+  leaf1:0x5C9A57, leaf2:0x77B266, trunk:0x7A5A3C, hill1:0x8CBB78, hill2:0x79AC69, concrete:0xC9D0CC, clean:0xF5F8F7, dirt:0xC9A877, slate:0xCDD5D8, wood:0xB08A5E, navy:0x3D4F57
+};
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(C.paper);
-scene.fog = new THREE.Fog(C.paper, 38, 80);
+scene.background = new THREE.Color(C.horizon);
+scene.fog = new THREE.Fog(C.horizon, 80, 230);
 
-const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
-scene.add(new THREE.HemisphereLight(0xffffff, 0xC9D2CF, 1.9));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-sun.position.set(-12, 26, 18);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.6, 900);
+scene.add(new THREE.HemisphereLight(0xEAF6FF, 0x9DB48A, 1.7));
+const sun = new THREE.DirectionalLight(0xFFF6E5, 1.9);
 sun.castShadow = true;
-sun.shadow.mapSize.set(1536,1536);
-Object.assign(sun.shadow.camera,{left:-30,right:30,top:22,bottom:-22,near:1,far:80});
-sun.shadow.bias = -0.0005;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-38,right:38,top:30,bottom:-30,near:1,far:120});
+sun.shadow.bias = -0.0025; sun.shadow.normalBias = 0.15;
 scene.add(sun, sun.target);
 
-const mat = c => new THREE.MeshStandardMaterial({color:c, roughness:.85, metalness:0});
-const M = {ink:mat(C.ink), teal:mat(C.teal), tealL:mat(C.tealLight), marker:mat(C.marker), white:mat(C.white), steel:mat(C.steel), dark:mat(C.dark), floor:mat(C.floor), rule:mat(C.rule),
-  screen:new THREE.MeshStandardMaterial({color:C.marker, emissive:C.marker, emissiveIntensity:.55, roughness:.6})};
-function box(w,h,d,m,x=0,y=0,z=0,parent){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;if(parent)parent.add(o);return o;}
-function cyl(rt,rb,h,m,x=0,y=0,z=0,parent,seg=24){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;if(parent)parent.add(o);return o;}
+const mat = (c,o={}) => new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.85, metalness:0},o));
+const M = {ink:mat(C.ink), teal:mat(C.teal), tealL:mat(C.tealLight), marker:mat(C.marker), white:mat(C.white), steel:mat(C.steel), dark:mat(C.dark), rule:mat(C.rule),
+  screen:mat(C.marker,{emissive:C.marker, emissiveIntensity:.55, roughness:.6}), leaf1:mat(C.leaf1), leaf2:mat(C.leaf2), trunk:mat(C.trunk),
+  wood:mat(C.wood), navy:mat(C.navy), concrete:mat(C.concrete), clean:mat(C.clean), glass:mat(0xBFD3D6,{roughness:.2,metalness:.1})};
+function box(w,h,d,m,x=0,y=0,z=0,parent){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;(parent||scene).add(o);return o;}
+function cyl(rt,rb,h,m,x=0,y=0,z=0,parent,seg=24){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;(parent||scene).add(o);return o;}
+function flat(geo,color,x,z,y=0.01,parent){const m=new THREE.Mesh(geo,mat(color));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;(parent||scene).add(m);return m;}
 
-/* floor + painted safety lines */
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(140,70), M.floor);
-floor.rotation.x = -Math.PI/2; floor.position.set(4,0,0); floor.receiveShadow = true; scene.add(floor);
-function stripe(x,z,w,d,m=M.marker){const s=new THREE.Mesh(new THREE.PlaneGeometry(w,d),m);s.rotation.x=-Math.PI/2;s.position.set(x,0.01,z);s.receiveShadow=true;scene.add(s);return s;}
-stripe(9.5,0.6,85,0.22); stripe(9.5,12.6,85,0.22);                    // aisle edges
-for(let x=-31;x<52;x+=3) stripe(x,6.6,1.6,0.14,M.rule);              // centre dashes
-STATIONS.forEach(s=>{ const p=stripe(s.x,STOP_Z,3.2,2.4,new THREE.MeshStandardMaterial({color:C.marker,transparent:true,opacity:.35})); s.pad=p; });
+/* sky dome */
+const sky = new THREE.Mesh(new THREE.SphereGeometry(600,32,16), new THREE.ShaderMaterial({
+  side:THREE.BackSide, depthWrite:false, fog:false,
+  uniforms:{top:{value:new THREE.Color(C.skyTop)}, bottom:{value:new THREE.Color(C.horizon)}},
+  vertexShader:`varying float h; void main(){ h=normalize(position).y; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader:`uniform vec3 top; uniform vec3 bottom; varying float h; void main(){ float t=smoothstep(-0.02,0.35,h); gl_FragColor=vec4(mix(bottom,top,t),1.0); }`
+}));
+scene.add(sky);
 
-/* conveyor running behind every station */
-const conveyor = new THREE.Group(); scene.add(conveyor);
-box(90,0.5,2.2,M.dark,9,1.15,-10,conveyor);
-box(90,0.08,2.0,M.ink,9,1.44,-10,conveyor);
-for(let x=-33;x<54;x+=4){ box(0.25,1.0,0.25,M.steel,x,0.5,-9.1,conveyor); box(0.25,1.0,0.25,M.steel,x,0.5,-10.9,conveyor); }
-const crates=[]; for(let i=0;i<21;i++){ const c=box(1.1,0.9,1.1,M.ink,-34+i*4.2,1.95,-10); crates.push(c); }
+/* ground */
+const ground = flat(new THREE.PlaneGeometry(1200,700), C.grass, 90, -60, 0);
+const R = rng(7);
+for(let i=0;i<40;i++){ const r=6+R()*14; flat(new THREE.CircleGeometry(r,24), i%2?C.grass2:0xA9CE90, -30+R()*250, -40+R()*80, 0.03); }
 
-/* back wall with windows */
-box(94,9,0.4,M.white,9,4.5,-13.5);
-for(let x=-30;x<53;x+=7) box(4.6,2.2,0.1,new THREE.MeshStandardMaterial({color:0xDCE6E8,roughness:.3}),x,6.6,-13.25);
+/* water and beach at the Navy pier */
+const NAVY = STATIONS[1];
+const WATER = {minX:NAVY.x-17, maxX:NAVY.x+17, minZ:-140, maxZ:NAVY.z-9};
+flat(new THREE.PlaneGeometry(40,6), C.sand, NAVY.x, NAVY.z-7.5, 0.05);
+const water = flat(new THREE.PlaneGeometry(WATER.maxX-WATER.minX, WATER.maxZ-WATER.minZ), C.water, NAVY.x, (WATER.minZ+WATER.maxZ)/2, 0.07);
+water.material.roughness=.25; water.material.metalness=.1;
+flat(new THREE.PlaneGeometry(WATER.maxX-WATER.minX-6, 80), C.waterDeep, NAVY.x, WATER.minZ+50, 0.09);
+const waves=[]; for(let i=0;i<14;i++){ const w=flat(new THREE.PlaneGeometry(2.2,0.18), 0xDDEFF4, WATER.minX+3+R()*28, WATER.maxZ-3-R()*30, 0.11); w.userData.p=R()*6; waves.push(w); }
 
-/* ---------- stations ---------- */
-const animated = [];
-function plinth(g){ box(6.2,0.25,5.2,M.rule,0,0.125,-4.4,g); }
-function sign(g,text,y=5.6){
-  const cv=document.createElement('canvas'); cv.width=512; cv.height=128;
-  const x=cv.getContext('2d'); x.fillStyle='#16262B'; x.fillRect(0,0,512,128);
-  x.fillStyle='#F2C230'; let fs=64; do{ x.font=`700 ${fs}px Archivo, sans-serif`; fs-=2; }while(x.measureText(text).width>470&&fs>24); x.textAlign='center'; x.textBaseline='middle'; x.fillText(text,256,68);
-  const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({map:t}));
-  m.position.set(0,y,-1.85); g.add(m); return m;
+/* road ribbon */
+(function(){
+  const pts=[], idx=[], half=3.6;
+  let n=0;
+  for(let x=-30;x<=206;x+=1){ const z=roadZ(x), dz=roadDZ(x), l=Math.hypot(1,dz), nx=-dz/l, nz=1/l;
+    pts.push(x+nx*half,0.12,z+nz*half, x-nx*half,0.12,z-nz*half); if(n){ const a=(n-1)*2; idx.push(a,a+1,a+2, a+1,a+3,a+2); } n++; }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3)); g.setIndex(idx); g.computeVertexNormals();
+  const road=new THREE.Mesh(g,mat(C.road,{side:THREE.DoubleSide})); road.receiveShadow=true; scene.add(road);
+  for(let x=-28;x<206;x+=4){ const d=flat(new THREE.PlaneGeometry(1.8,0.2),C.marker,x,roadZ(x),0.16); d.rotation.z=-Math.atan(roadDZ(x)); }
+  // white edge lines
+  [half-0.3,-(half-0.3)].forEach(off=>{ const p=[]; for(let x=-30;x<=206;x+=1){ const dz=roadDZ(x),l=Math.hypot(1,dz); p.push(new THREE.Vector3(x+(-dz/l)*off,0.17,roadZ(x)+(1/l)*off)); }
+    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p), new THREE.LineBasicMaterial({color:0xEEF2EF}))); });
+})();
+
+/* hills on the horizon */
+[[ -40,-150,60,0],[30,-170,80,1],[110,-160,70,0],[190,-170,90,1],[260,-150,60,0],[-80,-110,50,1],[240,-110,45,0]].forEach(([x,z,r,c])=>{
+  const h=new THREE.Mesh(new THREE.SphereGeometry(r,24,12,0,Math.PI*2,0,Math.PI/2),mat(c?C.hill1:C.hill2)); h.scale.y=0.32; h.position.set(x,0,z); scene.add(h); });
+
+/* clouds */
+const clouds=[]; for(let i=0;i<14;i++){ const g=new THREE.Group(); const m=new THREE.MeshStandardMaterial({color:0xFFFFFF,roughness:1,transparent:true,opacity:.95});
+  for(let k=0;k<4;k++){ const s=new THREE.Mesh(new THREE.SphereGeometry(3+R()*3,12,8),m); s.position.set(k*3.4-5,R()*1.5,R()*2); s.scale.y=.6; g.add(s); }
+  g.position.set(-60+R()*320, 34+R()*16, -110+R()*70); scene.add(g); clouds.push(g); }
+
+/* ---------- colliders ---------- */
+const boxes=[], circles=[];
+function block(minX,maxX,minZ,maxZ){ boxes.push({minX,maxX,minZ,maxZ}); }
+block(WATER.minX,WATER.maxX,WATER.minZ,WATER.maxZ+0.5);
+
+/* trees, kept off the road, the stations and the water */
+function tree(x,z,s=1){ const g=new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s); scene.add(g);
+  cyl(0.25,0.32,1.6,M.trunk,0,0.8,0,g,8);
+  const top=new THREE.Mesh(new THREE.ConeGeometry(1.5,3.2,8), R()>.5?M.leaf1:M.leaf2); top.position.y=3.0; top.castShadow=true; g.add(top);
+  if(R()>.5){ const t2=new THREE.Mesh(new THREE.ConeGeometry(1.15,2.4,8), top.material); t2.position.y=4.3; t2.castShadow=true; g.add(t2); }
+  circles.push({x,z,r:1.1*s}); }
+const T=rng(42);
+for(let i=0;i<260 && circles.length<120;i++){
+  const x=-24+T()*222, z=-32+T()*60;
+  if(Math.abs(z-roadZ(x))<7) continue;
+  if(z>roadZ(x) && z-roadZ(x)<17) continue;
+  if(STATIONS.some(s=>Math.abs(x-s.x)<12 && z<s.z && z>s.z-22)) continue;
+  if(x>WATER.minX-3&&x<WATER.maxX+3&&z<WATER.maxZ+3) continue;
+  tree(x,z,0.8+T()*0.7);
 }
+
+/* ---------- station builders (local z is negative = away from the road) ---------- */
+const animated=[];
+function plinth(g,color=C.rule){ box(6.2,0.25,5.2,mat(color),0,0.125,-4.4,g); }
+function textTex(text,{w=512,h=128,bg='#16262B',fg='#F2C230',weight=700,max=470}={}){
+  const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const x=cv.getContext('2d');
+  x.fillStyle=bg; x.fillRect(0,0,w,h); x.fillStyle=fg; let fs=Math.round(h*0.5);
+  do{ x.font=`${weight} ${fs}px Archivo, sans-serif`; fs-=2; }while(x.measureText(text).width>max&&fs>16);
+  x.textAlign='center'; x.textBaseline='middle'; x.fillText(text,w/2,h/2+4);
+  const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; }
+function sign(g,text,y=5.4,z=-1.85,w=4){ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w/4),new THREE.MeshBasicMaterial({map:textTex(text)})); m.position.set(0,y,z); g.add(m); return m; }
 function figure(g,x,z,m=M.teal,h=1){ cyl(0.22,0.26,0.8*h,m,x,0.4*h+0.25,z,g,12); const head=new THREE.Mesh(new THREE.SphereGeometry(0.2,14,10),m); head.position.set(x,0.98*h+0.25,z); head.castShadow=true; g.add(head); }
 
 const BUILD = {
   resume(g){
+    flat(new THREE.CircleGeometry(11,40),0xE4E8E2,0,-6,0.08,g);
     plinth(g);
     box(0.3,4.6,0.3,M.ink,-2.3,2.3,-3.2,g); box(0.3,4.6,0.3,M.ink,2.3,2.3,-3.2,g);
     box(5,3.2,0.18,M.white,0,3.1,-3.2,g);
-    // pinned sheets
-    [[-1.4,3.7],[0,3.7],[1.4,3.7],[-0.7,2.4],[0.7,2.4]].forEach(([x,y],i)=>{ box(1.05,1.0,0.04,i===1?M.marker:new THREE.MeshStandardMaterial({color:0xEEF1EE}),x,y,-3.08,g); box(0.6,0.06,0.02,M.rule,x,y+0.15,-3.05,g); box(0.6,0.06,0.02,M.rule,x,y-0.05,-3.05,g); });
+    [[-1.4,3.7],[0,3.7],[1.4,3.7],[-0.7,2.4],[0.7,2.4]].forEach(([x,y],i)=>{ box(1.05,1.0,0.04,i===1?M.marker:mat(0xEEF1EE),x,y,-3.08,g); box(0.6,0.06,0.02,M.rule,x,y+0.15,-3.05,g); box(0.6,0.06,0.02,M.rule,x,y-0.05,-3.05,g); });
+    // little plaza benches and a flag
+    box(2.2,0.4,0.6,M.wood,-6,0.45,-3,g); box(2.2,0.4,0.6,M.wood,6,0.45,-3,g);
+    cyl(0.08,0.08,7,M.steel,4.5,3.5,-8,g,8); const flag=box(2,1.2,0.05,M.marker,5.5,6.3,-8,g);
+    animated.push(t=>{flag.rotation.y=Math.sin(t*2)*0.15;});
+    return [-3.5,3.5,-7.2,-1.5];
   },
-  kla(g){
-    plinth(g);
-    box(4.6,3.2,3.4,M.teal,0,1.85,-4.6,g);
-    box(4.7,0.3,3.5,M.ink,0,3.5,-4.6,g);
-    box(2.2,1.3,0.1,new THREE.MeshStandardMaterial({color:0xBFD3D6,roughness:.2,metalness:.1}),-0.6,2.1,-2.87,g);
-    box(0.9,0.9,0.1,M.screen,1.4,2.3,-2.87,g);
-    const wafer=cyl(1.05,1.05,0.08,M.white,0,3.75,-4.6,g,40);
-    const ring=cyl(1.12,1.12,0.04,M.marker,0,3.7,-4.6,g,40);
-    animated.push(t=>{wafer.rotation.y=t*0.9;});
-    const lamp=cyl(0.16,0.16,0.7,M.ink,2,3.95,-3.4,g,12); const bulb=cyl(0.2,0.2,0.3,M.screen,2,4.4,-3.4,g,12);
-    animated.push(t=>{bulb.material.emissiveIntensity=.35+.35*Math.max(0,Math.sin(t*3));});
+  navy(g){
+    // pier into the water and a patrol boat
+    for(let z=-2.5;z>-20;z-=1.1) box(3.2,0.18,1,M.wood,0,0.55,z,g);
+    for(let z=-4;z>-20;z-=4){ cyl(0.16,0.16,1.6,M.trunk,-1.5,0.2,z,g,8); cyl(0.16,0.16,1.6,M.trunk,1.5,0.2,z,g,8); }
+    const boat=new THREE.Group(); g.add(boat); boat.position.set(4.2,0.2,-15);
+    box(2.4,1.0,7,M.navy,0,0.5,0,boat);
+    const bow=new THREE.Mesh(new THREE.ConeGeometry(1.2,2.4,4),M.navy); bow.rotation.x=-Math.PI/2; bow.rotation.y=Math.PI/4; bow.scale.set(1.4,1,0.6); bow.position.set(0,0.5,-4.6); bow.castShadow=true; boat.add(bow);
+    box(1.6,1.0,2.2,M.white,0,1.5,0.8,boat); box(1.4,0.35,0.05,M.ink,0,1.7,-0.32,boat);
+    cyl(0.06,0.06,2,M.steel,0,2.8,1.2,boat,6); box(0.9,0.5,0.04,M.marker,0.45,3.4,1.2,boat);
+    box(2.42,0.12,7,M.marker,0,0.85,0,boat);
+    animated.push(t=>{ boat.position.y=0.2+Math.sin(t*1.3)*0.12; boat.rotation.z=Math.sin(t*1.1)*0.04; boat.rotation.x=Math.sin(t*0.9)*0.02; });
+    // lifebuoy post
+    cyl(0.1,0.1,1.6,M.steel,-2.6,0.8,-2.2,g,8); const buoy=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.13,8,20),M.marker); buoy.position.set(-2.6,1.4,-2.05); g.add(buoy);
+    return null;
   },
   rafael(g){
+    flat(new THREE.CircleGeometry(13,40),C.concrete,0,-9,0.08,g);
+    // hangar behind
+    const hang=new THREE.Mesh(new THREE.CylinderGeometry(5,5,12,28),mat(0xB7C1C3)); hang.rotation.x=Math.PI/2; hang.position.set(0,0,-14); hang.castShadow=hang.receiveShadow=true; g.add(hang);
+    box(4.6,3.8,0.1,M.dark,0,1.9,-7.95,g); for(let k=-4;k<=4;k+=2) box(0.08,0.1,12,M.steel,k*0.95,Math.sqrt(25-(k*0.95)**2)+0.02,-14,g);
+    // radar dish
+    cyl(0.15,0.15,7,M.steel,7,3.5,-14,g,8);
+    const dish=new THREE.Mesh(new THREE.SphereGeometry(1.4,20,10,0,Math.PI*2,0,Math.PI/3),mat(0xFFFFFF,{side:THREE.DoubleSide})); dish.position.set(7,7.4,-14); dish.rotation.x=-Math.PI/2.6; g.add(dish);
+    animated.push(t=>{dish.rotation.z=t*0.7;});
     plinth(g);
     box(3.6,1.0,1.6,M.white,0,0.75,-4.2,g);
     box(0.15,1.0,1.4,M.ink,-1.7,0.75,-4.2,g); box(0.15,1.0,1.4,M.ink,1.7,0.75,-4.2,g);
     box(2.2,1.4,0.12,M.ink,0,2.2,-4.8,g); box(2.0,1.2,0.05,M.screen,0,2.2,-4.72,g);
-    // twelve engineers in an arc
-    for(let i=0;i<12;i++){ const a=Math.PI*(0.12+0.76*i/11); figure(g, Math.cos(a)*2.55*-1, -4.1-Math.sin(a)*1.3, i%3===0?M.tealL:M.teal, .9); }
+    for(let i=0;i<12;i++){ const a=Math.PI*(0.12+0.76*i/11); figure(g, -Math.cos(a)*2.55, -4.1-Math.sin(a)*1.3, i%3===0?M.tealL:M.teal, .9); }
+    return [-6.5,6.5,-20,-1.5];
+  },
+  kla(g){
+    flat(new THREE.PlaneGeometry(18,16),C.clean,0,-9,0.08,g);
+    flat(new THREE.PlaneGeometry(18.6,0.4),C.teal,0,-1.2,0.01,g);
+    // clean-room fab building
+    box(16,6,7,M.clean,0,3,-14,g); box(16.1,0.8,7.1,M.teal,0,5.2,-14,g);
+    for(let i=-3;i<=3;i++) box(1.4,1.6,0.1,M.glass,i*2.1,2.6,-10.45,g);
+    cyl(0.5,0.5,3,M.steel,-6,7.5,-15,g,12); cyl(0.5,0.5,3,M.steel,-4.5,7.5,-15,g,12);
+    plinth(g);
+    box(4.6,3.2,3.4,M.teal,0,1.85,-4.6,g);
+    box(4.7,0.3,3.5,M.ink,0,3.5,-4.6,g);
+    box(2.2,1.3,0.1,M.glass,-0.6,2.1,-2.87,g);
+    box(0.9,0.9,0.1,M.screen,1.4,2.3,-2.87,g);
+    const wafer=cyl(1.05,1.05,0.08,M.white,0,3.75,-4.6,g,40); cyl(1.12,1.12,0.04,M.marker,0,3.7,-4.6,g,40);
+    animated.push(t=>{wafer.rotation.y=t*0.9;});
+    cyl(0.16,0.16,0.7,M.ink,2,3.95,-3.4,g,12); const bulb=cyl(0.2,0.2,0.3,M.screen.clone(),2,4.4,-3.4,g,12);
+    animated.push(t=>{bulb.material.emissiveIntensity=.35+.35*Math.max(0,Math.sin(t*3));});
+    return [-8,8,-17.5,-1.5];
   },
   gilboa(g){
-    plinth(g);
+    flat(new THREE.CircleGeometry(12,40),C.grass2,0,-7,0.08,g);
+    // fence around the yard
+    for(let x=-9;x<=9;x+=1.5){ box(0.15,1.1,0.15,M.white,x,0.55,-15,g); }
+    for(let z=-15;z<=-3;z+=1.5){ box(0.15,1.1,0.15,M.white,-9,0.55,z,g); box(0.15,1.1,0.15,M.white,9,0.55,z,g); }
+    box(18,0.12,0.08,M.white,0,0.9,-15,g); box(0.08,0.12,12,M.white,-9,0.9,-9,g); box(0.08,0.12,12,M.white,9,0.9,-9,g);
+    plinth(g,0xD9CFB8);
     box(3.4,2.0,2.6,M.white,-0.6,1.25,-4.9,g);
     const roof=new THREE.Mesh(new THREE.CylinderGeometry(0.01,2.4,1.4,4,1),M.marker); roof.rotation.y=Math.PI/4; roof.position.set(-0.6,2.95,-4.9); roof.scale.set(1,1,0.8); roof.castShadow=true; g.add(roof);
     box(0.9,1.2,0.05,M.ink,-0.6,0.85,-3.58,g);
-    // dog
-    const dog=new THREE.Group(); g.add(dog); dog.position.set(1.9,0.25,-3.3);
-    box(1.1,0.45,0.45,M.ink,0,0.55,0,dog); box(0.45,0.42,0.42,M.ink,0.65,0.85,0,dog); box(0.22,0.16,0.3,M.ink,0.92,0.78,0,dog);
-    [[-0.4,-0.15],[-0.4,0.15],[0.4,-0.15],[0.4,0.15]].forEach(([x,z])=>box(0.12,0.4,0.12,M.ink,x,0.2,z,dog));
-    const tail=box(0.12,0.12,0.45,M.ink,-0.6,0.75,0,dog); tail.rotation.y=Math.PI/2; tail.rotation.z=.6;
-    animated.push(t=>{tail.rotation.x=Math.sin(t*9)*.5; dog.position.y=0.25+Math.abs(Math.sin(t*2))*0.03;});
+    const dogs=[]; [[1.9,-3.3,M.ink],[-5,-9,mat(0xA0703F)],[4.5,-10,mat(0xE9E1D2)]].forEach(([x,z,m],k)=>{
+      const dog=new THREE.Group(); g.add(dog); dog.position.set(x,0.25,z);
+      box(1.1,0.45,0.45,m,0,0.55,0,dog); box(0.45,0.42,0.42,m,0.65,0.85,0,dog); box(0.22,0.16,0.3,m,0.92,0.78,0,dog);
+      [[-0.4,-0.15],[-0.4,0.15],[0.4,-0.15],[0.4,0.15]].forEach(([lx,lz])=>box(0.12,0.4,0.12,m,lx,0.2,lz,dog));
+      const tail=box(0.12,0.12,0.45,m,-0.6,0.75,0,dog); tail.rotation.y=Math.PI/2; tail.rotation.z=.6; dogs.push([dog,tail,k]); });
+    animated.push(t=>dogs.forEach(([d,tl,k])=>{ tl.rotation.x=Math.sin(t*9+k)*.5; d.position.y=0.25+Math.abs(Math.sin(t*2+k))*0.04; if(k>0){ d.rotation.y=t*0.4*(k===1?1:-1); d.position.x=(k===1?-5:4.5)+Math.cos(t*0.4)*1.2; } }));
     for(let i=0;i<5;i++) figure(g,-2.4+i*0.55,-2.6-(i%2)*0.35,M.teal,.8);
+    tree(g.position.x-7,g.position.z-12,1.1); tree(g.position.x+7.5,g.position.z-12.5,1.2);
+    return [-9.3,9.3,-15.3,-1.5];
   },
   receipts(g){
+    flat(new THREE.PlaneGeometry(14,13),C.slate,0,-8,0.08,g);
+    box(10,4.6,6,mat(0xE7DCCB),0,2.3,-14,g); box(10.2,0.4,6.2,M.ink,0,4.8,-14,g);
+    for(let k=0;k<6;k++) box(4.4,0.5,0.06,M.steel,-2.4,0.6+k*0.6,-10.97,g);
     plinth(g);
-    // mailbox -> AI machine -> person check -> ERP cabinet
     box(0.9,1.3,0.9,M.teal,-2.4,0.9,-4,g); box(0.7,0.12,0.05,M.ink,-2.4,1.25,-3.54,g);
     box(1.9,2.0,1.8,M.marker,-0.4,1.25,-4.2,g); box(1.2,0.5,0.05,M.ink,-0.4,1.6,-3.29,g);
     figure(g,1.2,-3.3,M.teal,1);
@@ -375,39 +478,59 @@ const BUILD = {
     for(let k=0;k<3;k++) box(0.9,0.06,0.02,M.marker,2.4,0.8+k*0.7,-3.79,g);
     const sheets=[]; for(let i=0;i<4;i++){ const s=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.56),new THREE.MeshStandardMaterial({color:C.white,side:THREE.DoubleSide})); s.castShadow=true; s.rotation.x=-Math.PI/2.4; g.add(s); sheets.push(s); }
     animated.push(t=>{ sheets.forEach((s,i)=>{ const u=((t*0.35+i/4)%1); s.position.set(-2.4+u*4.8, 1.75+Math.sin(u*Math.PI)*0.9, -4.0); s.material.color.set(u>0.45?C.marker:C.white); }); });
+    return [-5.2,5.2,-17.2,-1.5];
   },
   aisystems(g){
+    flat(new THREE.PlaneGeometry(14,13),C.slate,0,-8,0.08,g);
+    box(10,4.6,6,mat(0xE7DCCB),0,2.3,-14,g); box(10.2,0.4,6.2,M.ink,0,4.8,-14,g);
+    box(4.4,3.2,0.06,M.dark,2.2,1.6,-10.97,g);
+    const s2=new THREE.Mesh(new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({map:textTex('Home lab')})); s2.position.set(0,5.4,-10.85); g.add(s2);
     plinth(g);
-    // server rack with blinking lights
     box(1.8,3.6,1.6,M.ink,-1.4,2.05,-4.6,g);
     const leds=[];
-    for(let r=0;r<6;r++){ box(1.5,0.08,0.02,M.dark,-1.4,0.75+r*0.5,-3.79,g); const l=box(0.14,0.14,0.04,M.screen,-0.85,0.95+r*0.5,-3.78,g); l.material=l.material.clone(); leds.push(l); }
-    animated.push(t=>leds.forEach((l,i)=>{ l.material.emissiveIntensity = (Math.sin(t*5+i*1.7)>0.2)?0.9:0.1; }));
-    // two agents
+    for(let r=0;r<6;r++){ box(1.5,0.08,0.02,M.dark,-1.4,0.75+r*0.5,-3.79,g); leds.push(box(0.14,0.14,0.04,M.screen.clone(),-0.85,0.95+r*0.5,-3.78,g)); }
+    animated.push(t=>leds.forEach((l,i)=>{ l.material.emissiveIntensity=(Math.sin(t*5+i*1.7)>0.2)?0.9:0.1; }));
     function bot(x,z,m){ const b=new THREE.Group(); g.add(b); b.position.set(x,0.25,z);
       box(0.8,0.9,0.6,m,0,0.75,0,b); box(0.6,0.5,0.5,M.white,0,1.5,0,b); box(0.4,0.1,0.05,M.ink,0,1.55,0.26,b);
-      cyl(0.03,0.03,0.4,M.ink,0,1.95,0,b,8); const tip=cyl(0.09,0.09,0.12,M.screen,0,2.18,0,b,10);
+      cyl(0.03,0.03,0.4,M.ink,0,1.95,0,b,8); cyl(0.09,0.09,0.12,M.screen,0,2.18,0,b,10);
       box(0.18,0.3,0.2,M.ink,-0.22,0.15,0,b); box(0.18,0.3,0.2,M.ink,0.22,0.15,0,b); return b; }
     const h=bot(0.7,-3.6,M.teal), o=bot(2.0,-4.3,M.marker);
     animated.push(t=>{ h.rotation.y=Math.sin(t*0.9)*0.5; o.rotation.y=Math.sin(t*0.9+2)*0.5; h.position.y=0.25+Math.abs(Math.sin(t*2.4))*0.06; o.position.y=0.25+Math.abs(Math.sin(t*2.4+1))*0.06; });
-    // cable from rack to the agents
     box(1.6,0.05,0.12,M.ink,0.1,0.3,-3.9,g);
+    return [-5.2,5.2,-17.2,-1.5];
   },
   contact(g){
-    plinth(g);
-    box(5.4,0.9,3.6,M.steel,0,0.7,-4.6,g);
-    box(5.6,4.6,0.3,M.ink,0,2.6,-6.5,g);
-    box(4.4,3.4,0.1,M.dark,0,2.4,-6.3,g);
-    for(let i=0;i<3;i++) box(1.1,1.0,1.1,i===2?M.marker:M.white,-1.6+i*1.25,1.65,-4.3,g);
-    box(1.1,1.0,1.1,M.white,-1,2.65,-4.3,g);
+    flat(new THREE.PlaneGeometry(20,16),C.dirt,0,-10,0.08,g);
+    // survey stakes and tape around the empty plot
+    const corners=[[-9,-2.5],[9,-2.5],[9,-17.5],[-9,-17.5]];
+    corners.forEach(([x,z])=>box(0.18,1.2,0.18,M.wood,x,0.6,z,g));
+    [[0,-17.5,18,0.06],[-9,-10,0.06,15],[9,-10,0.06,15]].forEach(([x,z,w,d])=>box(w,0.08,d,M.marker,x,1.0,z,g));
+    // traffic cones
+    [[-6,-3.4],[-3,-3.4],[3,-3.4],[6,-3.4]].forEach(([x,z])=>{ const c=new THREE.Mesh(new THREE.ConeGeometry(0.4,1,12),M.marker); c.position.set(x,0.5,z); c.castShadow=true; g.add(c); box(0.9,0.08,0.9,M.ink,x,0.04,z,g); });
+    // big billboard
+    box(0.3,6,0.3,M.ink,-4.5,3,-12,g); box(0.3,6,0.3,M.ink,4.5,3,-12,g);
+    const bb=new THREE.Mesh(new THREE.PlaneGeometry(10,3.4),new THREE.MeshBasicMaterial({map:textTex("Your team's workflow goes here",{w:1024,h:348,bg:'#F2C230',fg:'#16262B',max:940})}));
+    bb.position.set(0,5.2,-11.82); g.add(bb); box(10.3,3.7,0.2,M.ink,0,5.2,-12,g);
+    // a small crane waiting to build
+    box(0.5,10,0.5,M.marker,7,5,-15,g); box(9,0.4,0.4,M.marker,3.5,9.8,-15,g); const hook=box(0.1,3,0.1,M.ink,0.5,8.2,-15,g);
+    animated.push(t=>{hook.position.x=0.5+Math.sin(t*0.6)*1.5;});
+    return [-9.2,9.2,-17.7,-3.8];
   }
 };
 const stationGroups=[];
 STATIONS.forEach(s=>{
-  const g=new THREE.Group(); g.position.set(s.x,0,0); scene.add(g);
-  BUILD[s.id](g);
-  sign(g, s.name.toUpperCase()==='RESUME BOARD'?'Resume':s.name, s.id==='contact'?5.6:5.4);
+  const g=new THREE.Group(); g.position.set(s.x,0,s.z-5.4); scene.add(g);
+  const fp=BUILD[s.id](g);
+  if(s.id!=='contact') sign(g, s.sign, s.id==='navy'?3.2:5.4, s.id==='navy'?-2.2:-1.85);
+  if(s.id==='navy'){ box(0.2,3.6,0.2,M.ink,-2.1,1.6,-2.3,g); box(0.2,3.6,0.2,M.ink,2.1,1.6,-2.3,g); }
+  if(fp) block(g.position.x+fp[0], g.position.x+fp[1], g.position.z+fp[2], g.position.z+fp[3]);
   g.traverse(o=>{o.userData.station=s.id;});
+  // parking pad on the road
+  const pad=flat(new THREE.PlaneGeometry(4,5.6),C.marker,s.x,s.z,0.2); pad.material.transparent=true; pad.material.opacity=.35; pad.rotation.z=-Math.atan(roadDZ(s.x)); s.pad=pad;
+  // milestone post on the near side of the road
+  if(s.year){ const px=s.x-10, pz=roadZ(s.x-10)-5.5;
+    box(0.2,2.2,0.2,M.ink,px,1.1,pz); const m=new THREE.Mesh(new THREE.PlaneGeometry(2.6,0.9),new THREE.MeshBasicMaterial({map:textTex(s.year,{w:384,h:132,bg:'#FFFFFF',fg:'#16262B',max:340})}));
+    m.position.set(px,2.5,pz+0.12); scene.add(m); box(2.7,1.0,0.12,M.ink,px,2.5,pz); }
   s.group=g; stationGroups.push(g);
 });
 
@@ -415,30 +538,24 @@ STATIONS.forEach(s=>{
 const cart=new THREE.Group(); scene.add(cart);
 const body=new THREE.Group(); cart.add(body);
 box(1.5,0.55,2.3,M.ink,0,0.6,0,body);
-box(1.3,0.5,0.9,M.teal,0,1.1,0.45,body);         // seat back
-box(1.2,0.12,0.7,M.white,0,0.93,-0.15,body);      // seat
-box(1.5,0.1,0.1,M.ink,0,2.05,0.9,body);
+box(1.3,0.5,0.9,M.teal,0,1.1,0.45,body);
+box(1.2,0.12,0.7,M.white,0,0.93,-0.15,body);
 [[-0.68,0.9],[0.68,0.9]].forEach(([x,z])=>box(0.1,1.5,0.1,M.ink,x,1.3,z,body));
-box(1.6,0.1,1.2,M.marker,0,2.1,0.35,body);        // canopy
-const beacon=cyl(0.14,0.14,0.22,M.screen,0,2.27,0.35,body,12);
-box(1.2,0.08,0.9,M.steel,0,0.45,-1.55,body);      // fork plate
+box(1.6,0.1,1.2,M.marker,0,2.1,0.35,body);
+const beacon=cyl(0.14,0.14,0.22,M.screen.clone(),0,2.27,0.35,body,12);
+box(1.2,0.08,0.9,M.steel,0,0.45,-1.55,body);
 const wheels=[]; [[-0.8,0.75],[0.8,0.75],[-0.8,-0.75],[0.8,-0.75]].forEach(([x,z])=>{const w=cyl(0.34,0.34,0.25,M.dark,x,0.34,z,cart,16); w.rotation.z=Math.PI/2; wheels.push(w);});
-cart.position.set(-29,0,6.5);
-let yaw = -Math.PI/2;
+cart.position.set(-10,0,roadZ(-10));
+let yaw=-Math.PI/2;
 
-/* ---------- labels ---------- */
+/* ---------- labels and station bar ---------- */
 const labelsEl=document.getElementById('labels');
-STATIONS.forEach(s=>{
-  const b=document.createElement('button'); b.className='tag'; b.innerHTML=`${s.name}<small>${s.sub}</small>`;
-  b.addEventListener('click',()=>goTo(s.id,true)); labelsEl.appendChild(b); s.tag=b;
-});
+STATIONS.forEach(s=>{ const b=document.createElement('button'); b.className='tag'; b.innerHTML=`${s.name}<small>${s.sub}</small>`; b.addEventListener('click',()=>goTo(s.id,true)); labelsEl.appendChild(b); s.tag=b; });
 const barEl=document.getElementById('stations');
-STATIONS.forEach(s=>{
-  const b=document.createElement('button'); b.textContent=s.name; b.addEventListener('click',()=>goTo(s.id,true)); barEl.appendChild(b); s.btn=b;
-});
+STATIONS.forEach(s=>{ const b=document.createElement('button'); b.textContent=s.name; b.addEventListener('click',()=>goTo(s.id,true)); barEl.appendChild(b); s.btn=b; });
 
 /* ---------- input ---------- */
-const keys=new Set(); let started=false, cardOpen=null, auto=null;
+const keys=new Set(); let started=false, cardOpen=null, auto=null, nearest=null;
 addEventListener('keydown',e=>{
   if(!started) return;
   if(e.key==='Escape'&&cardOpen){closeCard();return;}
@@ -458,22 +575,23 @@ canvas.addEventListener('pointerup',e=>{
   ndc.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1); ray.setFromCamera(ndc,camera);
   const hit=ray.intersectObjects(stationGroups,true)[0];
   if(hit&&hit.object.userData.station){ goTo(hit.object.userData.station,true); return; }
-  const f=ray.intersectObject(floor)[0];
-  if(f){ if(cardOpen) closeCard(); auto={x:clamp(f.point.x,BOUNDS.minX,BOUNDS.maxX), z:clamp(f.point.z,BOUNDS.minZ,BOUNDS.maxZ), open:null}; }
+  const f=ray.intersectObject(ground)[0];
+  if(f){ if(cardOpen) closeCard(); auto={x:clamp(f.point.x,BOUNDS.minX,BOUNDS.maxX), z:clamp(f.point.z,BOUNDS.minZ,BOUNDS.maxZ)}; }
 });
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-function goTo(id,open){ const s=STATIONS.find(t=>t.id===id); if(cardOpen&&cardOpen!==id) closeCard(); auto={x:s.x,z:STOP_Z,open:open?id:null}; if(!started) begin(); }
+function goTo(id,open){ const s=STATIONS.find(t=>t.id===id); if(cardOpen&&cardOpen!==id) closeCard(); auto={sx:s.x, open:open?id:null}; if(!started) begin(); }
 
 /* ---------- card ---------- */
 const card=document.getElementById('card'), cTitle=document.getElementById('card-title'), cSub=document.getElementById('card-sub'), cBody=document.getElementById('card-body');
 function openCard(id){
-  const s=STATIONS.find(t=>t.id===id); cardOpen=id; keys.clear();
+  const s=STATIONS.find(t=>t.id===id); cardOpen=id; keys.clear(); auto=null;
   if(CASES[id]){
     const c=CASES[id]; cTitle.textContent=c.title; cSub.textContent=c.sub;
     cBody.innerHTML=`<ol class="flow">${c.steps.map((st,n)=>`<li class="${n===2?'hit':''}"><div class="step"><b>${n+1}</b>${st[0]}</div><p>${st[1]}</p></li>`).join('')}</ol><div class="result"><h3>${c.result[0]}</h3><div class="viz"></div></div>`;
     c.result[1](cBody.querySelector('.viz'));
   } else if(id==='resume'){ cTitle.textContent='Resume'; cSub.textContent='Experience, education and toolbox'; cBody.innerHTML=RESUME_HTML; }
-  else { cTitle.textContent="Let's talk"; cSub.textContent='Contact and CV'; cBody.innerHTML=CONTACT_HTML; }
+  else if(id==='navy'){ cTitle.textContent='Shayetet 13'; cSub.textContent='Israeli Navy, 2016 - 2020'; cBody.innerHTML=NAVY_HTML; }
+  else { cTitle.textContent="Your team's workflow goes here"; cSub.textContent='Contact and CV'; cBody.innerHTML=CONTACT_HTML; }
   const i=STATIONS.indexOf(s);
   document.getElementById('prev').style.visibility=i>0?'visible':'hidden';
   document.getElementById('next').style.visibility=i<STATIONS.length-1?'visible':'hidden';
@@ -486,71 +604,83 @@ function step(d){ const i=STATIONS.findIndex(t=>t.id===cardOpen); const n=STATIO
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
 
-/* ---------- prompt ---------- */
 const promptEl=document.getElementById('prompt');
 promptEl.addEventListener('click',()=>{ if(nearest) openCard(nearest.id); });
-const touch = matchMedia('(pointer:coarse)').matches;
+const touch=matchMedia('(pointer:coarse)').matches;
 
-/* ---------- start ---------- */
-function begin(){ if(started) return; started=true; const i=document.getElementById('intro'); i.style.display='none'; canvas.focus({preventScroll:true}); }
-document.getElementById('start').onclick=()=>{ begin(); auto={x:STATIONS[0].x,z:STOP_Z,open:null}; };
+function begin(){ if(started) return; started=true; document.getElementById('intro').style.display='none'; canvas.focus({preventScroll:true}); }
+document.getElementById('start').onclick=()=>{ begin(); auto={sx:STATIONS[0].x, open:null}; };
+
+/* ---------- movement helpers ---------- */
+function collide(p){
+  for(const b of boxes){ const r=0.9;
+    if(p.x>b.minX-r&&p.x<b.maxX+r&&p.z>b.minZ-r&&p.z<b.maxZ+r){
+      const dl=p.x-(b.minX-r), dr=(b.maxX+r)-p.x, dn=p.z-(b.minZ-r), ds=(b.maxZ+r)-p.z, m=Math.min(dl,dr,dn,ds);
+      if(m===dl)p.x=b.minX-r; else if(m===dr)p.x=b.maxX+r; else if(m===dn)p.z=b.minZ-r; else p.z=b.maxZ+r; } }
+  for(const c of circles){ const dx=p.x-c.x, dz=p.z-c.z, d=Math.hypot(dx,dz), r=c.r+0.8; if(d<r&&d>0.0001){ p.x=c.x+dx/d*r; p.z=c.z+dz/d*r; } }
+  p.x=clamp(p.x,BOUNDS.minX,BOUNDS.maxX); p.z=clamp(p.z,BOUNDS.minZ,BOUNDS.maxZ);
+}
 
 /* ---------- loop ---------- */
-const camTarget=new THREE.Vector3(), camPos=new THREE.Vector3();
-let nearest=null, last=performance.now(), t0=last;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov = w<700?55:42; camera.updateProjectionMatrix(); }
+const camTarget=new THREE.Vector3(), camPos=new THREE.Vector3(), tmp=new THREE.Vector3();
+let last=performance.now(); const t0=last;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w<700?55:42; camera.updateProjectionMatrix(); }
 addEventListener('resize',resize); resize();
-const tmp=new THREE.Vector3();
 
 function frame(now){
   const dt=Math.min(0.05,(now-last)/1000); last=now; const t=(now-t0)/1000;
-  // input direction
-  let dx=0,dz=0;
+  let dx=0,dz=0,speed=0;
   if(keys.has('arrowleft')||keys.has('a')) dx-=1; if(keys.has('arrowright')||keys.has('d')) dx+=1;
   if(keys.has('arrowup')||keys.has('w')) dz-=1; if(keys.has('arrowdown')||keys.has('s')) dz+=1;
-  let speed=0;
-  if(auto){ const vx=auto.x-cart.position.x, vz=auto.z-cart.position.z, dist=Math.hypot(vx,vz);
-    if(dist<0.15){ cart.position.x=auto.x; cart.position.z=auto.z; const o=auto.open; auto=null; if(o) openCard(o); }
-    else { dx=vx/dist; dz=vz/dist; speed=Math.min(11, 2+dist*2.2); } }
-  else if(dx||dz){ const l=Math.hypot(dx,dz); dx/=l; dz/=l; speed=9; }
+  const P=cart.position;
+  if(auto && auto.sx!==undefined){
+    // follow the road to a station
+    const rem=auto.sx-P.x, onRoad=Math.abs(P.z-roadZ(P.x))<1.2; let tx,tz;
+    if(Math.abs(rem)<0.25 && Math.abs(P.z-roadZ(auto.sx))<0.25){ P.x=auto.sx; P.z=roadZ(auto.sx); const o=auto.open; auto=null; if(o) openCard(o); }
+    else {
+      if(!onRoad){ tx=P.x+Math.sign(rem)*Math.min(1.5,Math.abs(rem)); tz=roadZ(tx); }
+      else if(Math.abs(rem)>3){ tx=P.x+Math.sign(rem)*3; tz=roadZ(tx); }
+      else { tx=auto.sx; tz=roadZ(auto.sx); }
+      const vx=tx-P.x, vz=tz-P.z, l=Math.hypot(vx,vz)||1; dx=vx/l; dz=vz/l; speed=Math.min(18, 2.5+Math.abs(rem)*1.6);
+    }
+  } else if(auto){
+    const vx=auto.x-P.x, vz=auto.z-P.z, d=Math.hypot(vx,vz);
+    if(d<0.3) auto=null; else { dx=vx/d; dz=vz/d; speed=Math.min(13,2+d*2); }
+  } else if(dx||dz){ const l=Math.hypot(dx,dz); dx/=l; dz/=l; speed=12; }
   if(speed){
-    cart.position.x=clamp(cart.position.x+dx*speed*dt,BOUNDS.minX,BOUNDS.maxX);
-    cart.position.z=clamp(cart.position.z+dz*speed*dt,BOUNDS.minZ,BOUNDS.maxZ);
+    const before=P.x+P.z;
+    P.x+=dx*speed*dt; P.z+=dz*speed*dt; collide(P);
+    if(auto && auto.x!==undefined && Math.abs(P.x+P.z-before)<0.002) auto=null; // stuck against something
     const target=Math.atan2(dx,dz)+Math.PI; let d=target-yaw; d=Math.atan2(Math.sin(d),Math.cos(d)); yaw+=d*Math.min(1,dt*10);
-    wheels.forEach(w=>w.rotation.x+=speed*dt/0.34);
-    body.position.y=Math.sin(t*22)*0.025;
+    wheels.forEach(w=>w.rotation.x+=speed*dt/0.34); body.position.y=Math.sin(t*22)*0.025;
   } else body.position.y*=0.8;
   cart.rotation.y=yaw;
   beacon.material.emissiveIntensity=.4+.4*Math.max(0,Math.sin(t*6));
 
-  // proximity
-  let best=null,bd=1e9; STATIONS.forEach(s=>{ const d=Math.hypot(cart.position.x-s.x, cart.position.z-STOP_Z); if(d<bd){bd=d;best=s;} });
-  const n = bd<3.2 ? best : null;
-  if(n!==nearest){ nearest=n; STATIONS.forEach(s=>{ const on=s===n; s.tag.classList.toggle('near',on); s.btn.classList.toggle('near',on); s.pad.material.opacity=on?.9:.35; }); }
-  if(nearest&&!cardOpen&&started&&!auto){ promptEl.style.display='block'; promptEl.innerHTML = touch?`Open ${nearest.name}`:`<kbd>E</kbd>Open ${nearest.name}`; } else promptEl.style.display='none';
+  // nearest stop
+  let best=null,bd=1e9; STATIONS.forEach(s=>{ const d=Math.hypot(P.x-s.x,P.z-s.z); if(d<bd){bd=d;best=s;} });
+  const n=bd<3.6?best:null;
+  if(n!==nearest){ nearest=n; STATIONS.forEach(s=>{ const on=s===n; s.tag.classList.toggle('near',on); s.btn.classList.toggle('near',on); s.pad.material.opacity=on?.9:.35; }); if(n) barEl.scrollTo({left:n.btn.offsetLeft-barEl.clientWidth/2+n.btn.offsetWidth/2,behavior:'smooth'}); }
+  if(nearest&&!cardOpen&&started&&!auto){ promptEl.style.display='block'; promptEl.innerHTML=touch?`Open ${nearest.name}`:`<kbd>E</kbd>Open ${nearest.name}`; } else promptEl.style.display='none';
 
-  // world animation
-  if(!reduce){ animated.forEach(f=>f(t)); crates.forEach(c=>{ c.position.x+=dt*2.2; if(c.position.x>52) c.position.x-=88.2; c.material=c.position.x<-12?M.ink:M.marker; }); }
+  if(!reduce){ animated.forEach(f=>f(t)); waves.forEach(w=>{ w.position.x+=dt*0.6; if(w.position.x>WATER.maxX-2) w.position.x=WATER.minX+2; w.scale.x=0.7+0.3*Math.sin(t*2+w.userData.p); }); clouds.forEach(c=>{ c.position.x+=dt*0.8; if(c.position.x>280) c.position.x=-80; }); }
 
-  // camera follow, shifted left when a card covers the right side
-  const shift = cardOpen && innerWidth>700 ? 5.5 : 0;
-  const lift = cardOpen && innerWidth<=700 ? -4 : 0;
-  camTarget.lerp(tmp.set(cart.position.x+shift, 1.2, cart.position.z-4.5+lift), Math.min(1,dt*4));
-  const back = innerWidth<700 ? 23 : 20;
-  camPos.copy(camTarget).add(tmp.set(0, back*0.95, back));
-  camera.position.lerp(camPos, Math.min(1,dt*4)); camera.lookAt(camTarget);
-  sun.position.set(camTarget.x-12,26,camTarget.z+18); sun.target.position.copy(camTarget);
+  const shift=cardOpen&&innerWidth>700?5.5:0, lift=cardOpen&&innerWidth<=700?-4:0;
+  camTarget.lerp(tmp.set(P.x+shift,1.2,P.z-5+lift),Math.min(1,dt*4));
+  const back=innerWidth<700?34:29;
+  camPos.copy(camTarget).add(tmp.set(0,back*0.66,back));
+  camera.position.lerp(camPos,Math.min(1,dt*4)); camera.lookAt(camTarget);
+  sun.position.set(camTarget.x-18,34,camTarget.z+22); sun.target.position.copy(camTarget);
 
-  // labels
-  STATIONS.forEach(s=>{ tmp.set(s.x, s.id==='contact'?6.6:6.4, -2); tmp.project(camera);
-    const vis=tmp.z<1&&tmp.x>-1.2&&tmp.x<1.2; s.tag.style.display=vis?'block':'none';
+  STATIONS.forEach(s=>{ tmp.set(s.x, s.id==='contact'?11.2:(s.id==='navy'?5.2:7.2), s.z-7.2); tmp.project(camera);
+    const vis=tmp.z<1&&tmp.x>-1.15&&tmp.x<1.15&&tmp.y<1.1; s.tag.style.display=vis?'block':'none';
     if(vis) s.tag.style.transform=`translate(${(tmp.x*.5+.5)*innerWidth}px,${(-tmp.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`; });
 
   renderer.render(scene,camera);
   requestAnimationFrame(frame);
 }
-camTarget.set(cart.position.x,1.2,cart.position.z-4.5); camera.position.copy(camTarget).add(new THREE.Vector3(0,19,20));
+camTarget.set(cart.position.x,1.2,cart.position.z-5); camera.position.copy(camTarget).add(new THREE.Vector3(0,13,21));
 requestAnimationFrame(frame);
 </script>
 </body>

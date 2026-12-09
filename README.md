@@ -1,10 +1,10 @@
 # Adi Shushlev - Portfolio
 
-A portfolio site with a drivable 3D factory floor as the front page and a classic one-page version behind it. No build step: just upload the files.
+A portfolio site with a drivable 3D career road as the front page and a classic one-page version behind it. No build step: just upload the files.
 
 ## Files
 
-- `index.html` - the 3D tour (Three.js). Drive a cart down the line; each station opens a case study, the resume or contact details
+- `index.html` - the 3D tour (Three.js). A road runs through the career in order (Navy pier, Rafael hangar, KLA fab, Gilboa yard, home lab, an empty plot for the next team); each stop opens a case study, the resume or contact details
 - `classic.html` - the same content as a normal scrolling page, linked from the 3D tour
 - `vendor/three.min.js` - the Three.js library, hosted with the site so nothing loads from other servers
 - `fonts/archivo.woff2` - the Archivo font, hosted with the site
