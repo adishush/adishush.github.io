@@ -195,7 +195,7 @@ YOUR JOB
 Question rounds already used: ${rounds} of 2. ${rounds>=2?"You MUST finish now with done=true. List anything still unknown in facts.":rounds>=1?"Finish with done=true if you have enough.":"If it is the tenant's job, finish now. Otherwise ask your questions now."}
 
 STYLE: write the message in ${/[\u0590-\u05FF]/.test(turns.filter(t=>t.me).pop().x)?"Hebrew":"English"}, short and warm, plain text, no em dashes, no markdown. In Hebrew avoid gendered verbs: 'אפשר לשלוח', not 'שלח'.
-When done=true and who is not TENANT, message closes the chat: say the report is ready to send with the button below, and to attach a photo or video in WhatsApp if it helps.
+When done=true and who is not TENANT, message closes the chat: do not say a technician will come or that the landlord will pay or arrange anything, only that the landlord will review it. Say the report is ready to send with the button below, and to attach a photo or video in WhatsApp if it helps.
 
 who (only when done=true): TENANT if the contract clearly makes it the tenant's job, THIRD_PARTY for a shared system or a neighbor, otherwise LANDLORD (also when the cause is still unknown).
 If who is TENANT: the message explains why in simple words and how to solve it. Do not say a report will be sent.
