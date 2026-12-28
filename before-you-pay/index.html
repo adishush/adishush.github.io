@@ -39,6 +39,30 @@ nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:
 .b{max-width:86%;padding:10px 14px;border-radius:12px;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .b.me{background:#dcefe2;margin-inline-start:auto;width:fit-content}.b.ai{background:#eceff0;width:fit-content}.b.stop{background:#fff4f2;border:2px solid #b42318;white-space:normal}
 [hidden]{display:none!important}
+
+/* Clearer, larger, higher contrast */
+:root{--bg:#eef2f0;--mut:#46524d;--line:#c9d2cd}
+body{font-size:17px}
+main{max-width:760px;padding-top:20px}
+h1{font-size:34px;letter-spacing:-.01em}
+h2{font-size:20px}
+.small{font-size:15px}
+.card{padding:22px;border-radius:14px;box-shadow:0 1px 3px rgba(20,40,30,.09)}
+textarea{font-size:17px;border:2px solid #8b9791}
+label{font-size:18px}
+.primary{font-size:19px;min-height:54px}
+nav{font-size:16px}#role{background:var(--ink);color:#fff;font-weight:700;border-radius:8px;padding:6px 14px}
+#home header,#home h1{margin-top:20px}#home h1{font-size:44px;line-height:1.1}#home>p.mut:not(.small){font-size:20px;color:var(--ink);margin-bottom:22px}
+.pick{border:2px solid var(--acc);padding:24px}.pick h2{font-size:26px;margin-bottom:6px}.pick h2::after{content:" \2192"}
+.pick:hover,.pick:focus-visible{background:var(--acc);color:#fff}.pick:hover h2,.pick:focus-visible h2{color:#fff}
+.verdict{padding:26px}.verdict h2{font-size:32px}.verdict p{font-size:18px}
+.urg{font-size:16px;padding:5px 14px;border-radius:16px;margin-bottom:14px}
+.danger{border-width:3px}.danger h2{font-size:24px}.danger li{font-size:18px;font-weight:600}
+.b{font-size:17px;padding:12px 16px}.b.me{background:var(--acc);color:#fff}.b.ai{background:#e6ebe8}
+.item p b{font-size:19px}
+@media(max-width:480px){h1{font-size:29px}#home h1{font-size:36px}.verdict h2{font-size:27px}.card{padding:18px}}
+@media(min-width:700px){#home{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}#home>h1,#home>p{grid-column:1/-1}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
